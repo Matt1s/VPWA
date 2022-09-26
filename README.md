@@ -3,7 +3,7 @@
 
 - - -
 ## DIZAJN
-[https://www.figma.com/file/L0qVVekROBvMgypULyOgra/VPWA---Slack-IRC?node-id=0%3A1](Figma view design)
+[Figma view design](https://www.figma.com/file/L0qVVekROBvMgypULyOgra/VPWA---Slack-IRC?node-id=0%3A1)
 
 - - -
 ## TO DO LIST:
