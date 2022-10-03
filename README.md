@@ -7,12 +7,12 @@
 
 - - -
 ## TO DO LIST:
-1. týždeň 
+2. týždeň 
 - vytvoriť spustiteľnú Quasar appku ✔️
 - checknúť .gitignore ✔️   
 - spraviť figma dizajn podľa Quasar komponentov a zadania ✔️
 
-2. týždeň 
+3. týždeň 
 - premýšľať nad DB modelom + UML notácia
 - Login screen + Routing + Main screen (core)
 
