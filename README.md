@@ -8,16 +8,18 @@
 - - -
 ## TO DO LIST:
 1. týždeň 
-- vytvoriť spustiteľnú Quasar appku
-- checknúť .gitignore    
-- premýšľať nad DB modelom
-- spraviť figma dizajn podľa Quasar komponentov a zadania
+- vytvoriť spustiteľnú Quasar appku ✔️
+- checknúť .gitignore ✔️   
+- spraviť figma dizajn podľa Quasar komponentov a zadania ✔️
 
+2. týždeň 
+- premýšľať nad DB modelom + UML notácia
+- Login screen + Routing + Main screen (core)
 
 ## Čo robiť 
 - vytvorenie app nie je cez Vue.js ale cez Quasar
 - používať Quasar knižnicu komponentov (looks like a bootstrap really
- 
+ - používať Single-File Components (script, template, style) v jednom súbore 
 ## Poznámky
 - Quasar CLI
 
