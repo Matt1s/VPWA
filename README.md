@@ -13,7 +13,11 @@
 - spraviť figma dizajn podľa Quasar komponentov a zadania ✔️
 
 3. týždeň 
-- premýšľať nad DB modelom + UML notácia
+- premýšľať nad DB modelom + UML notácia ✔️
+
+4. týždeň
+- Vytvorenie WIP fyzického dátového modelu ✔️
+- Vytvorenie dátového logického modelu 
 - Login screen + Routing + Main screen (core)
 
 ## Čo robiť 
