@@ -12,20 +12,28 @@
 // to match your app's branding.
 // Tip: Use the "Theme Builder" on Quasar's documentation website.
 
-$primary   : #3F0F3F;
+$primary : #3F0F3F;
 $secondary : #252525;
-$tertiary  : #80D2DE;
-$accent    : #000000;
+$tertiary : #80D2DE;
+$accent : #000000;
 
-$heading   : #FFF;
-$text      : #FFF;
-$text-off  : #7B7B7B;
+$heading : #FFF;
+$text : #FFF;
+$text-off : #7B7B7B;
 $text-dark : #000000;
 
-$dark      : #1D1D1D;
+$dark : #1D1D1D;
 $dark-page : #121212;
 
-$positive  : #21BA45;
-$negative  : #C10015;
-$info      : #31CCEC;
-$warning   : #F2C037;
+$positive : #21BA45;
+$negative : #C10015;
+$info : #31CCEC;
+$warning : #F2C037;
+
+@font-face {
+    font-family: 'Sintony';
+    src: url("~assets/fonts/Sintony-Bold.ttf");
+}
+
+$font-heading: 'Sintony', sans-serif;
+$font-main: 'Montserrat', sans-serif;
