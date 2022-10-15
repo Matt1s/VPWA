@@ -43,6 +43,10 @@ npm install
 ```bash
 quasar dev
 ```
+or
+```bash
+npx quasar dev
+```
 
 
 ### Lint the files
