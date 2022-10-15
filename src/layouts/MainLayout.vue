@@ -12,17 +12,28 @@
         />
 
         <q-toolbar-title>
-          Quasar App
+          Slack IRC
         </q-toolbar-title>
 
-        <div>Quasar v{{ $q.version }}</div>
+        <div>Pakán & Taraba</div>
+
+        <q-btn
+          flat
+          dense
+          round
+          icon="info"
+          aria-label="info"
+          @click="toggleRightDrawer"
+        />
       </q-toolbar>
     </q-header>
 
+    <!-- LEFT DRAWER -->
     <q-drawer
       v-model="leftDrawerOpen"
       show-if-above
       bordered
+
     >
       <q-list>
         <q-item-label
@@ -42,6 +53,28 @@
     <q-page-container>
       <router-view />
     </q-page-container>
+
+    <!-- RIGHT DRAWER -->
+    <q-drawer
+      v-model="rightDrawerOpen"
+      show-if-above
+      bordered
+      side="right"
+    >
+      <q-list>
+        <q-item-label
+          header
+        >
+          Essential Links
+        </q-item-label>
+
+        <EssentialLink
+          v-for="link in essentialLinks"
+          :key="link.title"
+          v-bind="link"
+        />
+      </q-list>
+    </q-drawer>
   </q-layout>
 </template>
 
@@ -103,12 +136,17 @@ export default defineComponent({
 
   setup () {
     const leftDrawerOpen = ref(false)
+    const rightDrawerOpen = ref(false)
 
     return {
       essentialLinks: linksList,
       leftDrawerOpen,
       toggleLeftDrawer () {
         leftDrawerOpen.value = !leftDrawerOpen.value
+      },
+      rightDrawerOpen,
+      toggleRightDrawer () {
+        rightDrawerOpen.value = !rightDrawerOpen.value
       }
     }
   }
