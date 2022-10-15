@@ -27,6 +27,9 @@
 ## Poznámky
 - Quasar CLI
 
+# PRI DOKUMENTÁCII NEZABUDNÚŤ
+- Zazdrojovať fonty a použité obrázky 
+
 
 # Slack IRC (slack-irc)
 
