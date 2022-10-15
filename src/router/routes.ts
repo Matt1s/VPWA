@@ -1,21 +1,22 @@
-const routes = [
+import { RouteRecordRaw } from 'vue-router';
+
+const routes: RouteRecordRaw[] = [
   {
-    path: "/",
-    component: () => require("src/layouts/TopbarLayout.vue"),
-    children: [{ path: "", component: () => require("pages/IndexPage.vue") }],
+    path: '/',
+    component: () => import('layouts/ToolbarLayout.vue'),
+    children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
   },
-  // Login Layout
   {
-    path: "/login",
-    component: () => require("src/layouts/SimpleLayout.vue"),
-    children: [{ path: "", component: () => require("pages/LoginPage.vue") }],
+    path: '/login',
+    component: () => import('layouts/SimpleLayout.vue'),
+    children: [{ path: '', component: () => import('pages/LoginPage.vue') }],
   },
 
   // Always leave this as last one,
   // but you can also remove it
   {
-    path: "/:catchAll(.*)*",
-    component: () => require("pages/ErrorNotFound.vue"),
+    path: '/:catchAll(.*)*',
+    component: () => import('pages/ErrorNotFound.vue'),
   },
 ];
 

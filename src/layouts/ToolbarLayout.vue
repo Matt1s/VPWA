@@ -45,7 +45,6 @@
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
 import EssentialLink from 'src/components/EssentialLink.vue'
-
 const linksList = [
   {
     title: 'Docs',
@@ -90,18 +89,14 @@ const linksList = [
     link: 'https://awesome.quasar.dev'
   }
 ]
-
 export default defineComponent({
-  name: 'MainLayout',
-
+  name: 'ToolbarLayout',
   components: {
     EssentialLink
   },
-
   setup() {
     const leftDrawerOpen = ref(false)
     const rightDrawerOpen = ref(false)
-
     return {
       essentialLinks: linksList,
       leftDrawerOpen,
@@ -116,3 +111,10 @@ export default defineComponent({
   }
 })
 </script>
+
+<style lang="scss" scoped>
+  /* background image */
+    .q-layout {
+      background-color: $primary;
+    }
+  </style>

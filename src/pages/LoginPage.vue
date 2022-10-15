@@ -27,23 +27,15 @@
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
 import { useQuasar } from 'quasar'
-
 /* router */
 import { useRouter } from 'vue-router'
-
-
 export default defineComponent({
     name: 'LoginPage',
-
     setup() {
         const $q = useQuasar()
         const router = useRouter()
-
-
-
         let email = ref('')
         let password = ref('')
-
         const onSubmit = () => {
             /* Rework this to use the API */
             if (email.value === 'admin' && password.value === 'admin') {
@@ -53,10 +45,8 @@ export default defineComponent({
                     color: 'positive',
                     position: 'top-right',
                 })
-
                 /* redirect to home page */
                 router.push('/')
-
             } else {
                 $q.notify({
                     message: 'Looks like either the email/username or password is wrong.',
@@ -65,7 +55,6 @@ export default defineComponent({
                 })
             }
         }
-
         return {
             email,
             password,
@@ -74,7 +63,6 @@ export default defineComponent({
         }
     },
 })
-
 </script>
  
 <style lang="scss" scoped>
@@ -82,7 +70,6 @@ export default defineComponent({
     background-color: white;
     border-radius: 5px;
 }
-
 .q-btn {
     width: 100%;
     border-radius: 5px;

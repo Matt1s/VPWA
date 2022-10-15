@@ -33,7 +33,7 @@
 
 # Slack IRC (slack-irc)
 
-Semestral project VPWA
+VPWA Project
 
 ## Install the dependencies
 ```bash
@@ -46,7 +46,7 @@ npm install
 ```bash
 quasar dev
 ```
-or
+or 
 ```bash
 npx quasar dev
 ```
