@@ -7,19 +7,19 @@
       <x>192</x>
       <y>288</y>
       <w>168</w>
-      <h>152</h>
+      <h>184</h>
     </coordinates>
     <panel_attributes>User
 --
--id
--first_name
--last_name
--nickname
--email
--password_hash
--online_status
--last_seen
--created_at
+id
+first_name
+last_name
+nickname
+email
+password_hash
+online_status
+last_seen
+created_at
 </panel_attributes>
     <additional_attributes/>
   </element>
@@ -33,12 +33,12 @@
     </coordinates>
     <panel_attributes>Channel
 --
--channel_id
--owner_id
--name
--public
--created_at
--updated_at</panel_attributes>
+channel_id
+owner_id
+name
+public
+created_at
+updated_at</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
@@ -51,12 +51,12 @@
     </coordinates>
     <panel_attributes>Message
 --
--message_id
--channel_id
--content
--owner_id
--mentioner_id
--created_at
+message_id
+channel_id
+content
+owner_id
+mentioner_id
+created_at
 
 
 
@@ -67,58 +67,15 @@
     <id>Relation</id>
     <coordinates>
       <x>600</x>
-      <y>336</y>
+      <y>328</y>
       <w>176</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=|-&gt;
-m1=1
-m2=0..n
-contains</panel_attributes>
-    <additional_attributes>10.0;20.0;200.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>320</x>
-      <y>520</y>
-      <w>168</w>
-      <h>152</h>
-    </coordinates>
-    <panel_attributes>Channel users
---
--user_id
--channel_id
--joined_at</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>264</x>
-      <y>432</y>
-      <w>72</w>
-      <h>152</h>
-    </coordinates>
-    <panel_attributes>lt=|-&gt;
-m1=1
-m2=0..n
-has</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;160.0;70.0;160.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>480</x>
-      <y>432</y>
-      <w>80</w>
-      <h>160</h>
+      <h>48</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-m1=1..n
-m2=1..n
+m1=1
+m2=0..*
 </panel_attributes>
-    <additional_attributes>10.0;170.0;60.0;170.0;60.0;10.0</additional_attributes>
+    <additional_attributes>10.0;30.0;200.0;30.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
@@ -130,11 +87,11 @@ m2=1..n
     </coordinates>
     <panel_attributes>Invititation
 --
--creator_Id
--receiver_id
--channel_id
--accepted
--created_at
+creator_id
+receiver_id
+channel_id
+accepted
+created_at
 </panel_attributes>
     <additional_attributes/>
   </element>
@@ -146,8 +103,8 @@ m2=1..n
       <w>80</w>
       <h>144</h>
     </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;&lt;-|
-m1=0..n
+    <panel_attributes>lt=&lt;-&gt;
+m1=0..*
 m2=1
 </panel_attributes>
     <additional_attributes>10.0;160.0;10.0;10.0;80.0;10.0</additional_attributes>
@@ -162,24 +119,24 @@ m2=1
     </coordinates>
     <panel_attributes>lt=&lt;-
 m1=1
-m2=0..n
+m2=0..*
 </panel_attributes>
     <additional_attributes>130.0;160.0;130.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>760</x>
-      <y>464</y>
+      <x>352</x>
+      <y>616</y>
       <w>168</w>
       <h>152</h>
     </coordinates>
     <panel_attributes>Bans
 --
--channel_id
--user_id
--created_at
--expires_at
+channel_id
+user_id
+created_at
+expires_at
 
 
 
@@ -189,61 +146,92 @@ m2=0..n
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>568</x>
-      <y>432</y>
-      <w>128</w>
-      <h>168</h>
+      <x>120</x>
+      <y>440</y>
+      <w>88</w>
+      <h>192</h>
     </coordinates>
-    <panel_attributes>lt=|-&gt;&gt;&gt;&gt;&gt;
-m1=1
-m2=0..n
-votes</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;130.0;120.0;130.0;120.0;190.0</additional_attributes>
+    <panel_attributes>lt=&lt;-
+m1=1..*
+m2=0..*
+</panel_attributes>
+    <additional_attributes>90.0;10.0;10.0;10.0;10.0;220.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>576</x>
-      <y>584</y>
+      <x>56</x>
+      <y>616</y>
       <w>168</w>
       <h>152</h>
     </coordinates>
     <panel_attributes>Kicks
 --
--kick_id
--channel_id
--voter_id
--user_id
--created_at
+kick_id
+channel_id
+voter_id
+user_id
+created_at
 </panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>600</x>
-      <y>408</y>
-      <w>176</w>
-      <h>160</h>
+      <x>352</x>
+      <y>448</y>
+      <w>120</w>
+      <h>184</h>
     </coordinates>
-    <panel_attributes>lt=|-&gt;&gt;&gt;&gt;&gt;
-m1=1
-m2=0..n
-bans</panel_attributes>
-    <additional_attributes>10.0;10.0;130.0;10.0;130.0;170.0;200.0;170.0</additional_attributes>
+    <panel_attributes>lt=&lt;-
+m1=1..*
+m2=0..*
+</panel_attributes>
+    <additional_attributes>10.0;10.0;100.0;10.0;100.0;210.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>56</y>
-      <w>664</w>
-      <h>248</h>
+      <y>48</y>
+      <w>448</w>
+      <h>256</h>
     </coordinates>
     <panel_attributes>lt=&lt;-&gt;
-m1=1..n
-m2=0..n
+m1=1..*
+m2=0..*
 </panel_attributes>
-    <additional_attributes>10.0;290.0;10.0;20.0;790.0;20.0;790.0;290.0</additional_attributes>
+    <additional_attributes>10.0;300.0;10.0;30.0;540.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>648</x>
+      <y>0</y>
+      <w>168</w>
+      <h>152</h>
+    </coordinates>
+    <panel_attributes>Mentions
+--
+-messageId: int
+-mentionedUser: int
+
+
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>784</x>
+      <y>144</y>
+      <w>48</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1
+m2=0..*</panel_attributes>
+    <additional_attributes>10.0;180.0;10.0;10.0</additional_attributes>
   </element>
 </diagram>
