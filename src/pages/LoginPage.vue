@@ -4,8 +4,8 @@
         <p> enter your credentials </p>
 
         <!-- LOGIN FORM -->
-        <div class="q-pa-md" style="max-width: 480px; width: 95%;">
-            <q-form @submit="onSubmit()" class="q-gutter-md">
+        <div id="login-form" v-show="!registerFormShow" class="q-pa-md" style="max-width: 480px; width: 95%;">
+            <q-form @submit="onLogin()" class="q-gutter-md">
 
                 <q-input filled v-model="email" label="Email address" />
                 <q-input v-model="password" filled :type="isPwd ? 'password' : 'text'" label="Password">
@@ -19,6 +19,28 @@
                     <q-btn label="LOGIN" type="submit" color="primary" />
                 </div>
             </q-form>
+            <p>Do not have an account yet?</p>
+            <q-btn label="SIGN UP" @click="registerFormShow = !registerFormShow" color="secondary" />
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="register-form" v-show="registerFormShow" class="q-pa-md" style="max-width: 480px; width: 95%;">
+            <q-form @submit="onRegister()" class="q-gutter-md">
+
+                <q-input filled v-model="email" label="Email address" />
+                <q-input v-model="password" filled :type="isPwd ? 'password' : 'text'" label="Password">
+                    <template v-slot:append>
+                        <q-icon :name="isPwd ? 'visibility_off' : 'visibility'" class="cursor-pointer"
+                            @click="isPwd = !isPwd" />
+                    </template>
+                </q-input>
+
+                <div>
+                    <q-btn label="REGISTER" type="submit" color="primary" />
+                </div>
+            </q-form>
+            <p>Already have an account?</p>
+            <q-btn label="SIGN IN" @click="registerFormShow = !registerFormShow" color="secondary" />
         </div>
 
     </q-page>
@@ -31,12 +53,17 @@ import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 export default defineComponent({
     name: 'LoginPage',
+    data() {
+        return {
+            registerFormShow: false,
+        }
+    },
     setup() {
         const $q = useQuasar()
         const router = useRouter()
         let email = ref('')
         let password = ref('')
-        const onSubmit = () => {
+        const onLogin = () => {
             /* Rework this to use the API */
             if (email.value === 'admin' && password.value === 'admin') {
                 /* show success message top right */
@@ -54,11 +81,31 @@ export default defineComponent({
                     position: 'top-right',
                 })
             }
-        }
+        };
+        const onRegister = () => {
+            /* Rework this to use the API */
+            if (email.value === 'register' && password.value === 'register') {
+                /* show success message top right */
+                $q.notify({
+                    message: 'Welcome back!',
+                    color: 'positive',
+                    position: 'top-right',
+                })
+                /* redirect to home page */
+                router.push('/')
+            } else {
+                $q.notify({
+                    message: 'Looks like either the email/username or password is wrong.',
+                    color: 'negative',
+                    position: 'top-right',
+                })
+            }
+        };
         return {
             email,
             password,
-            onSubmit,
+            onLogin,
+            onRegister,
             isPwd: ref(true),
         }
     },
@@ -70,6 +117,16 @@ export default defineComponent({
     background-color: white;
     border-radius: 5px;
 }
+
+h1 {
+    line-height: 50px;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+
 .q-btn {
     width: 100%;
     border-radius: 5px;

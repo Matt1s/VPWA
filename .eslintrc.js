@@ -19,7 +19,7 @@ module.exports = {
     node: true,
     'vue/setup-compiler-macros': true
   },
-
+  parser: 'vue-eslint-parser',
   // Rules order is important, please avoid shuffling them
   extends: [
     // Base ESLint recommended rules
@@ -38,7 +38,8 @@ module.exports = {
 
     // https://github.com/prettier/eslint-config-prettier#installation
     // usage with Prettier, provided by 'eslint-config-prettier'.
-    'prettier'
+    'prettier',
+    
   ],
 
   plugins: [

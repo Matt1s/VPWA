@@ -15,7 +15,7 @@
     </q-header>
 
     <!-- LEFT DRAWER -->
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
+    <q-drawer class="d-rooms" v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
         <q-item-label header>
           Essential Links
@@ -30,7 +30,7 @@
     </q-page-container>
 
     <!-- RIGHT DRAWER -->
-    <q-drawer v-model="rightDrawerOpen" show-if-above bordered side="right">
+    <q-drawer class="d-details" v-model="rightDrawerOpen" show-if-above bordered side="right">
       <q-list>
         <q-item-label header>
           Essential Links
@@ -89,6 +89,71 @@ const linksList = [
     link: 'https://awesome.quasar.dev'
   }
 ]
+
+const users = [
+  {
+    name: 'John Doe',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'online'
+  },
+  {
+    name: 'Jane Doe',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'offline'
+  },
+  {
+    name: 'Janet Doe',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'online'
+  },
+  {
+    name: 'Jack Doe',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'offline'
+  },
+  {
+    name: 'Jill Doe',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'online'
+  },
+  {
+    title: 'Github',
+    caption: 'github.com/quasarframework',
+    icon: 'code',
+    link: 'https://github.com/quasarframework'
+  },
+  {
+    title: 'Discord Chat Channel',
+    caption: 'chat.quasar.dev',
+    icon: 'chat',
+    link: 'https://chat.quasar.dev'
+  },
+  {
+    title: 'Forum',
+    caption: 'forum.quasar.dev',
+    icon: 'record_voice_over',
+    link: 'https://forum.quasar.dev'
+  },
+  {
+    title: 'Twitter',
+    caption: '@quasarframework',
+    icon: 'rss_feed',
+    link: 'https://twitter.quasar.dev'
+  },
+  {
+    title: 'Facebook',
+    caption: '@QuasarFramework',
+    icon: 'public',
+    link: 'https://facebook.quasar.dev'
+  },
+  {
+    title: 'Quasar Awesome',
+    caption: 'Community Quasar projects',
+    icon: 'favorite',
+    link: 'https://awesome.quasar.dev'
+  }
+]
+
 export default defineComponent({
   name: 'ToolbarLayout',
   components: {
@@ -112,9 +177,25 @@ export default defineComponent({
 })
 </script>
 
-<style lang="scss" scoped>
-  /* background image */
-    .q-layout {
-      background-color: $primary;
-    }
-  </style>
+<style lang="scss">
+/* background image */
+.q-layout {
+  background-color: $primary;
+}
+
+.q-drawer--right {
+  background-color: transparent;
+  color: $text;
+  padding: 1rem;
+}
+
+.d-rooms {
+  background-color: $secondary;
+}
+
+.d-details {
+  background-color: $secondary;
+  color: $text;
+  border-radius: 1rem;
+}
+</style>
