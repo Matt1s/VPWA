@@ -4,7 +4,13 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: () => import('layouts/ToolbarLayout.vue'),
-    children: [{ path: '', component: () => import('pages/ChatPage.vue') }],
+    children: [
+      { path: '/channel-1', component: () => import('pages/ChatPage.vue') },
+      { path: '/channel-2', component: () => import('pages/ChatPage.vue') },
+      { path: '/channel-3', component: () => import('pages/ChatPage.vue') },
+      { path: '/channel-4', component: () => import('pages/ChatPage.vue') },
+      { path: '/channel-5', component: () => import('pages/ChatPage.vue') },
+    ],
   },
   {
     path: '/login',

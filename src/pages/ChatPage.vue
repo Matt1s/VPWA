@@ -1,10 +1,7 @@
 <template>
   <q-page class="flex column flex-center">
     <div class="chat-view">
-      <MessageSent side="left" />
-      <MessageSent side="right" />
-      <MessageSent side="left" />
-      <MessageSent side="right" />
+
     </div>
     <div class="writing-view flex justify-around">
       <q-avatar>
@@ -38,7 +35,7 @@ export default defineComponent({
   /* on send message */
   methods: {
     sendMessage() {
-      console.log(this.typedMessage);
+      this.components.push(MessageSent);
     }
   }
 })
@@ -61,6 +58,7 @@ export default defineComponent({
   border-radius: 1rem;
   background-color: $secondary;
   align-items: center;
+  margin-bottom: auto;
 }
 
 .q-input {
