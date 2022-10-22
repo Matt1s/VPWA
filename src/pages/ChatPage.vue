@@ -58,6 +58,12 @@ export default defineComponent({
     /* on send message */
     sendMessage() {
       console.log(this.typedMessage);
+      this.messages.push({
+        user: { avatar: 'https://cdn.quasar.dev/img/avatar.png', name: 'Kubo' },
+        time: '21. 10. 2000 18:35',
+        side: 'right',
+        text: this.typedMessage,
+      })
       /* if message starts with / then it is a command */
       if (this.typedMessage.startsWith('/')) {
         console.log('Command detected');
@@ -72,15 +78,21 @@ export default defineComponent({
 <style lang="scss" scoped>
 .q-page {
   padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .chat-view {
-  flex: 20;
+  flex: 10;
   width: 100%;
+  max-height: 80vh;
+  height: 100%;
+  overflow-y: scroll;
 }
 
 .writing-view {
-  flex: 1;
+  height: 10vh;
   width: 100%;
   background-color: #fff;
   border-radius: 1rem;
