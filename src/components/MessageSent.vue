@@ -6,11 +6,11 @@
             </q-avatar>
             <div class="message-content q-ml-md">
                 <div class="message-header">
-                    <div class="message-sender">Pakán</div>
-                    <div class="message-time">12:00</div>
+                    <div class="message-sender">{{ user.name }}</div>
+                    <small>{{ time }}</small>
                 </div>
                 <div class="message-body">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.
+                    {{ text }}
                 </div>
             </div>
         </div>
@@ -22,12 +22,35 @@ import { defineComponent } from 'vue';
 
 export default defineComponent({
     name: 'MessageSent',
-
     props: {
+        time: {
+            type: String,
+            required: true
+        },
+        user: {
+            type: Object,
+            required: true
+        },
+        text: {
+            type: String,
+            required: true,
+            writable: true
+        },
         side: {
             type: String,
             default: 'left'
         }
+    },
+    beforeMount() {
+        // text before mount
+        let text = this.text.split(' ');
+        text.forEach((word, index) => {
+            if (word.startsWith('@')) {
+                text[index] = `<span class="mention">${word}</span>`;
+            }
+        })
+        let finalText = text.join(' ');
+        //this.$props.text = finalText;
     }
 });
 
@@ -44,6 +67,12 @@ export default defineComponent({
     align-items: center;
     width: fit-content;
     color: white
+}
+
+.mention {
+    color: white;
+    background-color: red;
+    border-radius: 5px;
 }
 </style>
   

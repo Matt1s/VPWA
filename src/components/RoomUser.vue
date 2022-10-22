@@ -5,6 +5,8 @@
         </q-avatar>
 
         <q-item-label>{{ name }}</q-item-label>
+        <!-- STATUS -->
+        <div class="status" :class=status></div>
     </q-item>
 </template>
   
@@ -37,6 +39,25 @@ export default defineComponent({
     display: flex;
     align-items: center;
     justify-content: flex-start;
+}
+
+.status {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin-left: auto
+}
+
+.online {
+    background-color: #4BB543;
+}
+
+.dnd {
+    background-color: #FF0000;
+}
+
+.offline {
+    background-color: grey;
 }
 </style>
   

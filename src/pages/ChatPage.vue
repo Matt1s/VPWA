@@ -1,11 +1,12 @@
 <template>
   <q-page class="flex column flex-center">
     <div class="chat-view">
-      <MessageSent side="left" />
-      <MessageSent side="right" />
-      <MessageSent side="left" />
-      <MessageSent side="right" />
+      <MessageSent v-for="message in messages" :key="message.time" v-bind="message" />
     </div>
+
+    <small align="left" v-if="isTyping">user is typing
+      <q-spinner-dots color="grey" size="2em" />
+    </small>
     <div class="writing-view flex justify-around">
       <q-avatar>
         <img src="https://cdn.quasar.dev/img/avatar.png">
@@ -16,6 +17,7 @@
       </q-input>
       <!-- send button -->
       <q-btn color="primary" label="Send" icon="send" @click="sendMessage" />
+      <q-btn color="primary" label="Sim" icon="warning" @click="isTyping = !isTyping" />
     </div>
   </q-page>
 </template>
@@ -23,6 +25,21 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import MessageSent from 'src/components/MessageSent.vue'
+
+const messages = [
+  {
+    user: { avatar: 'https://cdn.quasar.dev/img/avatar.png', name: 'Kubo' },
+    time: '21. 10. 2000 18:35',
+    side: 'right',
+    text: 'lorem ipsum dolor sit amet consectetur @Matej adipisicing elit. Quisquam, quae.',
+  },
+  {
+    user: { avatar: 'https://cdn.quasar.dev/img/avatar.png', name: 'Matej' },
+    time: '12 minutes ago',
+    side: 'right',
+    text: 'lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.',
+  },
+]
 export default defineComponent({
   name: 'ChatPage',
 
@@ -33,10 +50,12 @@ export default defineComponent({
   data() {
     return {
       typedMessage: '',
+      isTyping: false,
+      messages
     }
   },
-  /* on send message */
   methods: {
+    /* on send message */
     sendMessage() {
       console.log(this.typedMessage);
       /* if message starts with / then it is a command */
@@ -45,12 +64,12 @@ export default defineComponent({
         /* return command to parent */
         this.$emit('command', this.typedMessage);
       }
-    }
+    },
   }
 })
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .q-page {
   padding: 1rem;
 }

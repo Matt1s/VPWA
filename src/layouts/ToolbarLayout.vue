@@ -37,6 +37,27 @@
         </q-item-label>
         <RoomUser v-for="user in users" :key="user.name" v-bind="user" />
       </q-list>
+      <!-- STATUS DIALOG -->
+      <q-dialog v-model="changeStatus" persistent position="bottom">
+        <q-card>
+          <q-card-section>
+            <div class="text-h6">Alert</div>
+          </q-card-section>
+
+          <q-card-section class="q-pt-none list-radio-btn">
+            <!-- RADIO BUTTONS -->
+            <q-radio v-model="status" val="online" label="Online" />
+            <q-radio v-model="status" val="dnd" label="Do not disturb" />
+            <q-radio v-model="status" val="offline" label="Offline" />
+          </q-card-section>
+
+          <q-card-actions align="center">
+            <q-btn label="Cancel" color="primary" v-close-popup />
+            <q-btn label="Confirm" color="primary" v-close-popup />
+          </q-card-actions>
+        </q-card>
+      </q-dialog>
+      <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
       <!-- Logout button -->
       <q-btn color="primary" label="Logout" class="btn-logout" icon="logout" @click="goToLogin()" />
     </q-drawer>
@@ -46,7 +67,6 @@
 <script lang="ts">
 import { useRouter } from 'vue-router'
 import { defineComponent, ref } from 'vue'
-import { useQuasar } from 'quasar'
 import EssentialLink from 'src/components/EssentialLink.vue'
 import RoomUser from 'src/components/RoomUser.vue'
 import ChatPage from '../pages/ChatPage.vue'
@@ -104,7 +124,7 @@ const users = [
   {
     name: 'Matej',
     avatar: 'https://cdn.quasar.dev/img/avatar.png',
-    status: 'online'
+    status: 'dnd'
   },
   {
     name: 'Martin',
@@ -114,7 +134,7 @@ const users = [
   {
     name: 'TestUser',
     avatar: 'https://cdn.quasar.dev/img/avatar.png',
-    status: 'online'
+    status: 'offline'
   },
 ]
 
@@ -123,10 +143,11 @@ export default defineComponent({
   components: {
     RoomUser,
     EssentialLink,
-    ChatPage
+    ChatPage,
   },
   setup() {
     const router = useRouter()
+    const status = ref('online')
     const leftDrawerOpen = ref(false)
     const rightDrawerOpen = ref(false)
     const goToLogin = () => {
@@ -136,6 +157,8 @@ export default defineComponent({
     return {
       essentialLinks: linksList,
       users: users,
+      status,
+      changeStatus: ref(false),
       goToLogin,
       leftDrawerOpen,
       toggleLeftDrawer() {
@@ -144,7 +167,7 @@ export default defineComponent({
       rightDrawerOpen,
       toggleRightDrawer() {
         rightDrawerOpen.value = !rightDrawerOpen.value
-      }
+      },
     }
   },
   methods: {
@@ -158,10 +181,9 @@ export default defineComponent({
           this.toggleRightDrawer()
         }
       } else {
-        const $q = useQuasar()
-        $q.notify({
-          message: 'Hello new user!',
-          color: 'positive',
+        this.$q.notify({
+          message: 'Wrong command',
+          color: 'negative',
           position: 'top-right',
         })
       }
@@ -169,7 +191,7 @@ export default defineComponent({
     captureCommands(command: string) {
       console.log('received command', command)
       this.analyzeCommand(command)
-    }
+    },
   },
 })
 </script>
@@ -207,5 +229,10 @@ export default defineComponent({
     width: 100%;
     background-color: red !important;
   }
+}
+
+.btn-change-status {
+  margin-top: auto;
+  margin-bottom: 1rem;
 }
 </style>
