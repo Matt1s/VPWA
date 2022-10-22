@@ -39,6 +39,12 @@ export default defineComponent({
   methods: {
     sendMessage() {
       console.log(this.typedMessage);
+      /* if message starts with / then it is a command */
+      if (this.typedMessage.startsWith('/')) {
+        console.log('Command detected');
+        /* return command to parent */
+        this.$emit('command', this.typedMessage);
+      }
     }
   }
 })

@@ -18,7 +18,7 @@
     <q-drawer class="d-rooms" v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
         <q-item-label header>
-          Essential Links
+          Rooms
         </q-item-label>
 
         <EssentialLink v-for="link in essentialLinks" :key="link.title" v-bind="link" />
@@ -26,25 +26,30 @@
     </q-drawer>
 
     <q-page-container>
-      <router-view />
+      <ChatPage @command="captureCommands" />
     </q-page-container>
 
     <!-- RIGHT DRAWER -->
     <q-drawer class="d-details" v-model="rightDrawerOpen" show-if-above bordered side="right">
       <q-list>
         <q-item-label header>
-          Essential Links
+          Users
         </q-item-label>
-
-        <EssentialLink v-for="link in essentialLinks" :key="link.title" v-bind="link" />
+        <RoomUser v-for="user in users" :key="user.name" v-bind="user" />
       </q-list>
+      <!-- Logout button -->
+      <q-btn color="primary" label="Logout" class="btn-logout" icon="logout" @click="goToLogin()" />
     </q-drawer>
   </q-layout>
 </template>
 
 <script lang="ts">
+import { useRouter } from 'vue-router'
 import { defineComponent, ref } from 'vue'
+import { useQuasar } from 'quasar'
 import EssentialLink from 'src/components/EssentialLink.vue'
+import RoomUser from 'src/components/RoomUser.vue'
+import ChatPage from '../pages/ChatPage.vue'
 const linksList = [
   {
     title: 'Docs',
@@ -92,78 +97,46 @@ const linksList = [
 
 const users = [
   {
-    name: 'John Doe',
+    name: 'Kubo',
     avatar: 'https://cdn.quasar.dev/img/avatar.png',
     status: 'online'
   },
   {
-    name: 'Jane Doe',
-    avatar: 'https://cdn.quasar.dev/img/avatar.png',
-    status: 'offline'
-  },
-  {
-    name: 'Janet Doe',
+    name: 'Matej',
     avatar: 'https://cdn.quasar.dev/img/avatar.png',
     status: 'online'
   },
   {
-    name: 'Jack Doe',
-    avatar: 'https://cdn.quasar.dev/img/avatar.png',
-    status: 'offline'
-  },
-  {
-    name: 'Jill Doe',
+    name: 'Martin',
     avatar: 'https://cdn.quasar.dev/img/avatar.png',
     status: 'online'
   },
   {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework'
+    name: 'TestUser',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'online'
   },
-  {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev'
-  },
-  {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev'
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev'
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev'
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev'
-  }
 ]
 
 export default defineComponent({
   name: 'ToolbarLayout',
   components: {
-    EssentialLink
+    RoomUser,
+    EssentialLink,
+    ChatPage
   },
   setup() {
+    const router = useRouter()
     const leftDrawerOpen = ref(false)
     const rightDrawerOpen = ref(false)
+    const goToLogin = () => {
+      router.push('/login')
+      console.log('logout')
+    }
     return {
       essentialLinks: linksList,
+      users: users,
+      goToLogin,
       leftDrawerOpen,
       toggleLeftDrawer() {
         leftDrawerOpen.value = !leftDrawerOpen.value
@@ -173,7 +146,31 @@ export default defineComponent({
         rightDrawerOpen.value = !rightDrawerOpen.value
       }
     }
-  }
+  },
+  methods: {
+    analyzeCommand(command: string) {
+      let availableCommands = ['list', 'join', 'leave', 'nick', 'msg', 'me', 'help']
+      let commandName = command.split('/')[1]
+      console.log('analysing command', commandName)
+      if (availableCommands.includes(commandName)) {
+        if (commandName === 'list') {
+          console.log('list command')
+          this.toggleRightDrawer()
+        }
+      } else {
+        const $q = useQuasar()
+        $q.notify({
+          message: 'Hello new user!',
+          color: 'positive',
+          position: 'top-right',
+        })
+      }
+    },
+    captureCommands(command: string) {
+      console.log('received command', command)
+      this.analyzeCommand(command)
+    }
+  },
 })
 </script>
 
@@ -197,5 +194,18 @@ export default defineComponent({
   background-color: $secondary;
   color: $text;
   border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  & .q-list {
+    width: 100%;
+  }
+
+  .btn-logout {
+    width: 100%;
+    background-color: red !important;
+  }
 }
 </style>
