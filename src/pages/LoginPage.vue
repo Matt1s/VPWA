@@ -87,7 +87,7 @@ export default defineComponent({
             if (email.value === 'register' && password.value === 'register') {
                 /* show success message top right */
                 $q.notify({
-                    message: 'Welcome back!',
+                    message: 'Hello new user!',
                     color: 'positive',
                     position: 'top-right',
                 })
