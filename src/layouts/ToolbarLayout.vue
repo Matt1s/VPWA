@@ -22,7 +22,7 @@
             Rooms
           </q-item-label>
 
-          <ChannelLink v-for="link in channelLinks" :key="link.title" v-bind="link" />
+          <ChannelLink v-for="link in channelLinks" :key="link.title" v-bind="link" exact />
         </q-list>
       </q-scroll-area>
 
@@ -37,7 +37,9 @@
     </q-drawer>
 
     <q-page-container>
-      <router-view />
+      <keep-alive>
+        <router-view :key="$route.fullPath" />
+      </keep-alive>
     </q-page-container>
 
     <!-- RIGHT DRAWER -->
@@ -47,7 +49,7 @@
           Essential Links
         </q-item-label>
 
-        <EssentialLink v-for="link in essentialLinks" :key="link.title" v-bind="link" />
+
       </q-list>
     </q-drawer>
   </q-layout>
@@ -56,26 +58,32 @@
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
 import ChannelLink from 'src/components/ChannelLink.vue'
+
 const channelList = [
   {
     title: 'General',
-    link: '/channel-1'
+    link: '/channel-1',
+    channel_type: 'public'
   },
   {
     title: 'Development',
-    link: '/channel-2'
+    link: '/channel-2',
+    channel_type: 'private'
   },
   {
     title: 'Marketing',
-    link: '/channel-3'
+    link: '/channel-3',
+    channel_type: 'public',
   },
   {
     title: 'Design',
-    link: '/channel-4'
+    link: '/channel-4',
+    channel_type: 'private'
   },
   {
     title: 'School',
-    link: '/channel-5'
+    link: '/channel-5',
+    channel_type: 'public'
   }
 ]
 

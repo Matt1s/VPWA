@@ -1,14 +1,16 @@
 <template>
   <q-page class="flex column flex-center">
     <div class="chat-view">
-
+      <div class="row flex" v-for="(message, index) in messages" :key="index">
+        <Message :text="message.text" :created_at="message.created_at" />
+      </div>
     </div>
     <div class="writing-view flex justify-around">
       <q-avatar>
         <img src="https://cdn.quasar.dev/img/avatar.png">
       </q-avatar>
       <!-- input -->
-      <q-input rounded bg-color='black' outlined color="white" v-model="typedMessage">
+      <q-input ref="inputMessage" rounded bg-color='black' outlined color="white" v-model="typedMessage">
 
       </q-input>
       <!-- send button -->
@@ -19,23 +21,31 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import MessageSent from 'src/components/MessageSent.vue'
+import Message from 'src/components/Message.vue'
+import { date } from 'quasar'
+let dateNow = Date.now()
+
 export default defineComponent({
   name: 'ChatPage',
 
   components: {
-    MessageSent
+    Message
   },
 
   data() {
     return {
+      messages: [] as Array<any>,
       typedMessage: '',
+      messageTime: date.formatDate(dateNow, 'HH:mm')
     }
   },
   /* on send message */
   methods: {
     sendMessage() {
-      this.components.push(MessageSent);
+      if (this.typedMessage.length < 1) return;
+
+      this.messages.push({ text: this.typedMessage, created_at: this.messageTime });
+      this.typedMessage = '';
     }
   }
 })
@@ -58,7 +68,8 @@ export default defineComponent({
   border-radius: 1rem;
   background-color: $secondary;
   align-items: center;
-  margin-bottom: auto;
+  position: absolute;
+  bottom: 10px;
 }
 
 .q-input {
