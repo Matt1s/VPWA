@@ -1,12 +1,19 @@
 <template>
   <q-page class="flex column flex-center">
     <div class="chat-view">
-      <div class="row flex" v-for="(message, index) in messages" :key="index">
-        <Message :text="message.text" :created_at="message.created_at" />
+      <!-- display alert from top -->
+      <q-banner v-if="alert" class="bg-secondary text-white absolute text-center" style="z-index: 5; width: 95%;"
+        rounded>
+        <q-icon name="more" size="1.5rem" />
+        <span class="q-ml-sm">Loading more messages</span>
+      </q-banner>
+      <div class="row flex message-holder" :class="message.side === 'left' ? 'message-left' : 'message-right' "
+        v-for="(message, index) in messages" :key="index">
+        <Message :text="message.text" :created_at="message.created_at" :side="message.side" :typing=message.typing />
       </div>
     </div>
 
-    <small align="left" v-if="isTyping">user is typing
+    <small style="position: relative; top: -1rem;" align="center" v-if="isTyping">user is typing
       <q-spinner-dots color="grey" size="2em" />
     </small>
     <div class="writing-view flex justify-around">
@@ -14,12 +21,11 @@
         <img src="https://cdn.quasar.dev/img/avatar.png">
       </q-avatar>
       <!-- input -->
-      <q-input ref="inputMessage" rounded bg-color='black' outlined color="white" v-model="typedMessage">
-
+      <q-input dark ref="inputMessage" rounded bg-color='black' outlined class="chat-input" v-model="typedMessage">
       </q-input>
       <!-- send button -->
       <q-btn color="primary" label="Send" icon="send" @click="sendMessage" />
-      <q-btn color="primary" label="Sim" icon="warning" @click="isTyping = !isTyping" />
+      <q-btn color="warning" label="Receive" icon="warning" @click="testMessage" />
     </div>
   </q-page>
 </template>
@@ -41,6 +47,8 @@ export default defineComponent({
     return {
       messages: [] as Array<any>,
       typedMessage: '',
+      alert: false,
+      isTyping: false,
       messageTime: date.formatDate(dateNow, 'HH:mm')
     }
   },
@@ -48,7 +56,7 @@ export default defineComponent({
     /* on send message */
     sendMessage() {
       if (this.typedMessage.length < 1) return;
-      this.messages.push({ text: this.typedMessage, created_at: this.messageTime });
+      this.messages.push({ text: this.typedMessage, created_at: this.messageTime, side: 'right' });
       this.typedMessage = '';
       console.log(this.typedMessage);
 
@@ -57,6 +65,40 @@ export default defineComponent({
         console.log('Command detected');
         /* return command to parent */
         this.$emit('command', this.typedMessage);
+      }
+      this.checkMessagesCount()
+    },
+    testMessage() {
+      /* do something and after 1 second do something else */
+
+      this.isTyping = true;
+      setTimeout(() => {
+        this.isTyping = false;
+        /* notify */
+        this.$q.notify({
+          message: 'Mockup text',
+          color: 'positive',
+          caption: 'just now',
+          avatar: 'https://cdn.quasar.dev/img/avatar.png',
+          position: 'top-right',
+          timeout: 5000,
+          progress: true,
+          actions: [
+            { label: 'Reply', color: 'yellow', handler: () => { /* ... */ } },
+            { label: 'Dismiss', color: 'white', handler: () => { /* ... */ } }
+          ]
+        })
+      }, 2000);
+      this.messages.push({ text: 'Mockup text', created_at: this.messageTime, side: 'left', typing: true });
+      this.checkMessagesCount()
+    },
+    checkMessagesCount() {
+      if (this.messages.length >= 10) {
+        //this.messages.shift();
+        this.alert = true
+        setTimeout(() => {
+          this.alert = false;
+        }, 2000);
       }
     }
   }
@@ -69,6 +111,11 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  justify-content: flex-start
+}
+
+.chat-input input {
+  color: white
 }
 
 .chat-view {
@@ -91,7 +138,7 @@ export default defineComponent({
 }
 
 .q-input {
-  width: 80%;
+  width: 60%;
 }
 
 .q-field__native {
@@ -102,5 +149,19 @@ export default defineComponent({
 .chat-view {
   /* column reverse */
   flex-direction: column-reverse;
+}
+
+.message-holder {
+  display: flex;
+  flex-direction: column;
+  width: 100%
+}
+
+.message-left {
+  align-items: flex-start;
+}
+
+.message-right {
+  align-items: flex-end;
 }
 </style>
