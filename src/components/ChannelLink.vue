@@ -6,8 +6,8 @@
       <q-icon :name="icon" />
     </q-item-section>
 
-    <q-item-section>
-      <q-item-label>{{ title }}</q-item-label>
+    <q-item-section class="channel-data">
+      <q-item-label><b class="text-black">{{ title }}</b></q-item-label>
       <div>
         <!-- ICON BUTTONS -->
         <q-btn v-if="pending" dense flat icon="check" @click="addChannel" />
@@ -25,9 +25,11 @@
       <q-icon :name="icon" />
     </q-item-section>
 
-    <q-item-section>
-      <q-item-label>{{ title }}</q-item-label>
-      <q-icon :name="(channel_type === 'public') ? 'lock' : 'public'" avatar><small>{{channel_type}}</small></q-icon>
+    <q-item-section class="channel-data">
+      <q-item-label><b class="text-black">{{ title }}</b></q-item-label>
+      <q-icon class="q-ml-md" :name="(channel_type === 'public') ? 'lock' : 'public'" avatar>
+        <small>{{channel_type}}</small>
+      </q-icon>
     </q-item-section>
 
 
@@ -128,6 +130,16 @@ export default defineComponent({
 
 .warning {
   color: $warning;
+}
+
+.channel-data {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 200px;
+  position: relative;
+  left: -1.5rem;
 }
 
 @keyframes colorloop {
