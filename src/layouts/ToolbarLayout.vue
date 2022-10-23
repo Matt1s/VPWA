@@ -16,7 +16,7 @@
 
     <!-- LEFT DRAWER -->
     <q-drawer v-model="leftDrawerOpen" show-if-above :width="300" :breakpoint="400">
-      <q-scroll-area style="height: calc(100% - 150px); margin-top: 150px; border-right: 1px solid #ddd">
+      <q-scroll-area class="left-drawer-scroll-area">
         <q-list>
           <q-item-label header>
             Rooms
@@ -204,7 +204,13 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
-/* background image */
+.left-drawer-scroll-area {
+  height: calc(100% - 150px);
+  margin-top: 150px;
+  background-color: $text;
+  box-shadow: 2px 0 5px 0 rgba(0, 0, 0, 0.26);
+}
+
 .q-layout {
   background-color: $primary;
 }
