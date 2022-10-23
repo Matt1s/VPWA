@@ -7,6 +7,11 @@
         <q-item-label>{{ name }}</q-item-label>
         <!-- STATUS -->
         <div class="status" :class=status></div>
+        <q-menu touch-position context-menu anchor="top end" self="top start">
+            <q-item clickable class="warning text-bold">Kick user</q-item>
+            <q-separator />
+            <q-item clickable class="negative text-bold">Ban user</q-item>
+        </q-menu>
     </q-item>
 </template>
   
