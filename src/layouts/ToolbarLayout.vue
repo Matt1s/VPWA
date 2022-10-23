@@ -50,31 +50,32 @@
         </q-item-label>
         <RoomUser v-for="user in users" :key="user.name" v-bind="user" />
       </q-list>
-      <!-- STATUS DIALOG -->
-      <q-dialog v-model="changeStatus" persistent position="bottom">
-        <q-card>
-          <q-card-section>
-            <div class="text-h6">Alert</div>
-          </q-card-section>
-
-          <q-card-section class="q-pt-none list-radio-btn">
-            <!-- RADIO BUTTONS -->
-            <q-radio v-model="status" val="online" label="Online" />
-            <q-radio v-model="status" val="dnd" label="Do not disturb" />
-            <q-radio v-model="status" val="offline" label="Offline" />
-          </q-card-section>
-
-          <q-card-actions align="center">
-            <q-btn label="Cancel" color="primary" v-close-popup />
-            <q-btn label="Confirm" color="primary" v-close-popup />
-          </q-card-actions>
-        </q-card>
-      </q-dialog>
       <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
       <!-- Logout button -->
       <q-btn color="primary" label="Logout" class="btn-logout" icon="logout" @click="goToLogin()" />
     </q-drawer>
   </q-layout>
+
+  <!-- STATUS DIALOG -->
+  <q-dialog v-model="changeStatus" position="bottom">
+    <q-card>
+      <q-card-section>
+        <div class="text-h6">Alert</div>
+      </q-card-section>
+
+      <q-card-section class="q-pt-none list-radio-btn">
+        <!-- RADIO BUTTONS -->
+        <q-radio v-model="status" val="online" label="Online" />
+        <q-radio v-model="status" val="dnd" label="Do not disturb" />
+        <q-radio v-model="status" val="offline" label="Offline" />
+      </q-card-section>
+
+      <q-card-actions align="center">
+        <q-btn label="Cancel" color="primary" v-close-popup />
+        <q-btn label="Confirm" color="primary" v-close-popup />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
 </template>
 
 <script lang="ts">
@@ -153,10 +154,6 @@ export default defineComponent({
       console.log('logout')
     }
     return {
-      users,
-      channelLinks: channelList,
-      changeStatus: false,
-      status: 'online',
       leftDrawerOpen,
       toggleLeftDrawer() {
         leftDrawerOpen.value = !leftDrawerOpen.value
@@ -167,6 +164,14 @@ export default defineComponent({
       },
       goToLogin,
 
+    }
+  },
+  data() {
+    return {
+      changeStatus: false,
+      status: 'online',
+      users,
+      channelLinks: channelList,
     }
   },
   methods: {
