@@ -18,11 +18,14 @@
     <q-drawer v-model="leftDrawerOpen" show-if-above :width="300" :breakpoint="400">
       <q-scroll-area class="left-drawer-scroll-area">
         <q-list>
-          <q-item-label header>
-            Rooms
+          <q-item-label header class="flex justify-between align-center">
+            <p class="q-ma-none text-black flex justify-center items-center">Rooms</p>
+            <!-- CREATE ICON -->
+            <q-btn style="background-color: black" dense flat icon="add"
+              @click="createChannelDialog = !createChannelDialog" />
           </q-item-label>
 
-          <ChannelLink v-for="link in channelLinks" :key="link.title" v-bind="link" exact />
+          <ChannelLink v-for="link in channelList" :key="link.title" v-bind="link" exact />
         </q-list>
       </q-scroll-area>
 
@@ -38,7 +41,7 @@
 
     <q-page-container>
       <keep-alive>
-        <router-view :key="$route.fullPath" />
+        <ChatPage :key="$route.fullPath" @command="analyzeCommand" />
       </keep-alive>
     </q-page-container>
 
@@ -76,6 +79,24 @@
       </q-card-actions>
     </q-card>
   </q-dialog>
+
+  <!-- CREATE CHANNEL DIALOG -->
+  <q-dialog v-model="createChannelDialog" position="top">
+    <q-card>
+      <q-card-section>
+        <div class="text-h6">Create channel</div>
+      </q-card-section>
+
+      <q-card-section class="q-pt-none">
+        <q-input v-model="channelName" label="Channel name" />
+      </q-card-section>
+
+      <q-card-actions align="center">
+        <q-btn label="Cancel" color="primary" v-close-popup />
+        <q-btn label="Confirm" color="primary" @click="saveNewChannel" v-close-popup />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
 </template>
 
 <script lang="ts">
@@ -83,6 +104,7 @@ import { useRouter } from 'vue-router'
 import { defineComponent, ref } from 'vue'
 import RoomUser from 'src/components/RoomUser.vue'
 import ChannelLink from 'src/components/ChannelLink.vue'
+import ChatPage from 'src/pages/ChatPage.vue'
 
 const users = [
   {
@@ -143,7 +165,8 @@ export default defineComponent({
   name: 'ToolbarLayout',
   components: {
     RoomUser,
-    ChannelLink
+    ChannelLink,
+    ChatPage
   },
   setup() {
     const leftDrawerOpen = ref(true)
@@ -171,12 +194,14 @@ export default defineComponent({
       changeStatus: false,
       status: 'online',
       users,
-      channelLinks: channelList,
+      channelList,
+      createChannelDialog: false,
+      channelName: ''
     }
   },
   methods: {
     analyzeCommand(command: string) {
-      let availableCommands = ['list', 'cancel']
+      let availableCommands = ['list', 'cancel', 'create']
       let commandName = command.split('/')[1]
       console.log('analysing command', commandName)
       if (availableCommands.includes(commandName)) {
@@ -186,6 +211,9 @@ export default defineComponent({
         } else if (commandName === 'cancel') {
           console.log('cancel command')
 
+        } else if (commandName === 'create') {
+          console.log('create command')
+          this.createChannelDialog = true
         }
       } else {
         this.$q.notify({
@@ -199,6 +227,16 @@ export default defineComponent({
       console.log('received command', command)
       this.analyzeCommand(command)
     },
+    saveNewChannel() {
+      console.log('saving new channel')
+      this.createChannelDialog = false
+      this.channelList.push({
+        title: this.channelName,
+        link: '/channel-new',
+        channel_type: 'public'
+      })
+
+    }
   },
 })
 </script>

@@ -22,7 +22,8 @@
             </q-card>
         </q-dialog>
 
-        <q-chat-message v-if="!typingState" :text="[text]" :sent="(side === 'right') ? true : false" text-color="white"
+        <q-chat-message :class="(mention === true) ? 'mentioned':null" v-if="!typingState" :text="[text]"
+            :sent="(side === 'right') ? true : false" text-color="white"
             :bg-color="(side === 'left') ? 'secondary' : 'blue'">
             <template v-slot:name>
                 <p class="q-ma-none">{{author}}</p>
@@ -65,6 +66,10 @@ export default defineComponent({
         typing: {
             type: Boolean,
             default: false
+        },
+        mention: {
+            type: Boolean,
+            default: false
         }
     },
     data() {
@@ -77,6 +82,8 @@ export default defineComponent({
         setTimeout(() => {
             this.typingState = false;
         }, 2000);
+        /* see all props */
+        console.log(this.$props);
     },
     methods: {
         showDialog() {
@@ -88,6 +95,10 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+.mentioned {
+    font-weight: bold;
+    border-bottom: 5px solid #f44336;
 
+}
 </style>
   

@@ -9,7 +9,8 @@
       </q-banner>
       <div class="row flex message-holder" :class="message.side === 'left' ? 'message-left' : 'message-right' "
         v-for="(message, index) in messages" :key="index">
-        <Message :text="message.text" :created_at="message.created_at" :side="message.side" :typing=message.typing />
+        <Message :text="message.text" :created_at="message.created_at" :side="message.side" :typing=message.typing
+          :mention=message.mention />
       </div>
     </div>
 
@@ -55,9 +56,9 @@ export default defineComponent({
   methods: {
     /* on send message */
     sendMessage() {
+      console.log('send message')
       if (this.typedMessage.length < 1) return;
       this.messages.push({ text: this.typedMessage, created_at: this.messageTime, side: 'right' });
-      this.typedMessage = '';
       console.log(this.typedMessage);
 
       /* if message starts with / then it is a command */
@@ -66,6 +67,23 @@ export default defineComponent({
         /* return command to parent */
         this.$emit('command', this.typedMessage);
       }
+      this.checkMessagesCount()
+      this.typedMessage = '';
+    },
+    checkBeforeReceive(text: string, created_at: string, side: string, typing: boolean) {
+      let mentionDetected = false;
+      let newText = text.split(' ')
+      /* check for mentions */
+      newText.forEach((word: string, index) => {
+        if (word.startsWith('@')) {
+          console.log('Mention detected');
+          mentionDetected = true;
+
+        }
+      });
+      console.log(newText);
+      this.messages.push({ text: text, created_at: created_at, side: side, typing: typing, mention: mentionDetected });
+      console.log(mentionDetected)
       this.checkMessagesCount()
     },
     testMessage() {
@@ -89,7 +107,13 @@ export default defineComponent({
           ]
         })
       }, 2000);
-      this.messages.push({ text: 'Mockup text', created_at: this.messageTime, side: 'left', typing: true });
+      /* generate 50% chance to receive a message */
+      let random = Math.floor(Math.random() * 2);
+      if (random === 1) {
+        this.checkBeforeReceive('Mockup text', this.messageTime, 'left', false)
+      } else {
+        this.checkBeforeReceive('Mockup mention @user', this.messageTime, 'left', true)
+      }
       this.checkMessagesCount()
     },
     checkMessagesCount() {
