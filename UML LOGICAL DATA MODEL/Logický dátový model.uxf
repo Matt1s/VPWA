@@ -172,6 +172,7 @@ channel_id
 voter_id
 user_id
 created_at
+kick_count
 </panel_attributes>
     <additional_attributes/>
   </element>
