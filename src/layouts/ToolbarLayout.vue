@@ -26,7 +26,7 @@
         </q-list>
       </q-scroll-area>
 
-      <q-img class="absolute-top" src="https://cdn.quasar.dev/img/material.png" style="height: 150px">
+      <q-img class=" absolute-top" src="https://cdn.quasar.dev/img/material.png" style="height: 150px">
         <div class="absolute-bottom bg-transparent">
           <q-avatar size="56px" class="q-mb-sm">
             <img src="https://cdn.quasar.dev/img/boy-avatar.png">
@@ -108,6 +108,10 @@ const users = [
 
 const channelList = [
   {
+    title: 'New channel',
+    channel_type: 'invitation',
+  },
+  {
     title: 'General',
     link: '/channel-1',
     channel_type: 'public'
@@ -167,13 +171,16 @@ export default defineComponent({
   },
   methods: {
     analyzeCommand(command: string) {
-      let availableCommands = ['list', 'join', 'leave', 'nick', 'msg', 'me', 'help']
+      let availableCommands = ['list', 'cancel']
       let commandName = command.split('/')[1]
       console.log('analysing command', commandName)
       if (availableCommands.includes(commandName)) {
         if (commandName === 'list') {
           console.log('list command')
           this.toggleRightDrawer()
+        } else if (commandName === 'cancel') {
+          console.log('cancel command')
+
         }
       } else {
         this.$q.notify({
