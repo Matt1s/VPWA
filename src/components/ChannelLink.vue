@@ -1,13 +1,33 @@
 <template>
-  <q-item clickable :to="link">
+
+  <!-- INVITATION -->
+  <q-item bordered :class="pending" :to="link" v-if="visible && channel_type ==='invitation'">
     <q-item-section v-if="icon" avatar>
       <q-icon :name="icon" />
     </q-item-section>
 
     <q-item-section>
       <q-item-label>{{ title }}</q-item-label>
-      <q-icon v-if="channel_type === 'public'" name="lockperson" avatar />
-      <q-icon v-if="channel_type === 'private'" name="lock" avatar />
+      <div>
+        <!-- ICON BUTTONS -->
+        <q-btn v-if="pending" dense flat icon="check" @click="addChannel" />
+        <q-btn v-if="pending" dense flat icon="close" @click="removeChannel" />
+        <q-icon v-if="!pending" name="public" avatar>
+          <small>public</small>
+        </q-icon>
+      </div>
+    </q-item-section>
+  </q-item>
+
+  <!-- NORMAL CHANNELS -->
+  <q-item clickable :to="link" v-if="visible && channel_type!='invitation'">
+    <q-item-section v-if="icon" avatar>
+      <q-icon :name="icon" />
+    </q-item-section>
+
+    <q-item-section>
+      <q-item-label>{{ title }}</q-item-label>
+      <q-icon :name="(channel_type === 'public') ? 'lock' : 'public'" avatar><small>{{channel_type}}</small></q-icon>
     </q-item-section>
 
 
@@ -15,33 +35,35 @@
     <q-menu touch-position context-menu>
       <q-list dense style="min-width: 100px">
         <q-item clickable v-close-popup>
-          <q-item-section>Rename channel</q-item-section>
+          <q-item-section @click="openRenameDialog">Rename channel</q-item-section>
+          <!-- RENAME DIALOG -->
         </q-item>
         <q-item clickable v-close-popup>
-          <q-item-section class="negative">Leave channel</q-item-section>
+          <q-item-section class="negative" @click="removeChannel">Leave channel</q-item-section>
         </q-item>
-        <q-separator />
-        <q-item clickable>
-          <q-item-section>Preferences</q-item-section>
-          <q-item-section side>
-            <q-icon name="keyboard_arrow_right" />
-          </q-item-section>
-
-          <q-menu anchor="top end" self="top start">
-            <q-item clickable class="warning text-bold">Kick user</q-item>
-            <q-separator />
-            <q-item clickable class="negative text-bold">Ban user</q-item>
-          </q-menu>
-
-        </q-item>
-        <q-separator />
-
         <q-item clickable v-close-popup>
-          <q-item-section class="negative text-bold">Destroy channel</q-item-section>
+          <q-item-section class="negative text-bold" @click="removeChannel">Destroy channel</q-item-section>
         </q-item>
       </q-list>
     </q-menu>
   </q-item>
+
+  <q-dialog v-model="renameDialog" persistent position="top">
+    <q-card>
+      <q-card-section>
+        <div class="text-h6">Rename channel</div>
+      </q-card-section>
+
+      <q-card-section class="q-pt-none">
+        <q-input v-model="newTitle" label="New title" />
+      </q-card-section>
+
+      <q-card-actions align="center">
+        <q-btn label="Cancel" color="primary" v-close-popup />
+        <q-btn label="Confirm" color="primary" v-close-popup />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
 </template>
 
 <script lang="ts">
@@ -67,18 +89,59 @@ export default defineComponent({
 
     channel_type: {
       type: String,
-      default: ''
+      default: 'public'
+    }
+  },
+  data() {
+    return {
+      visible: true,
+      pending: 'pending',
+      renameDialog: false,
+      newTitle: ''
+    };
+  },
+  methods: {
+    removeChannel() {
+      this.visible = false;
+    },
+    addChannel() {
+      this.pending = '';
+    },
+    openRenameDialog() {
+      this.renameDialog = true;
+      console.log('rename dialog opened');
     }
   }
 });
 </script>
 
 <style lang="scss">
+.pending {
+  background-color: #bdff6c;
+  /* animate color loop */
+  animation: colorloop 5s ease-in-out infinite;
+
+}
+
 .negative {
   color: $negative;
 }
 
 .warning {
   color: $warning;
+}
+
+@keyframes colorloop {
+  0% {
+    background-color: #bdff6c;
+  }
+
+  50% {
+    background-color: #75c018;
+  }
+
+  100% {
+    background-color: #bdff6c;
+  }
 }
 </style>
