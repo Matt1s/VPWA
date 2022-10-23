@@ -36,7 +36,6 @@
       <q-list dense style="min-width: 100px">
         <q-item clickable v-close-popup>
           <q-item-section @click="openRenameDialog">Rename channel</q-item-section>
-          <!-- RENAME DIALOG -->
         </q-item>
         <q-item clickable v-close-popup>
           <q-item-section class="negative" @click="removeChannel">Leave channel</q-item-section>
