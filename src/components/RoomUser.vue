@@ -1,5 +1,5 @@
 <template>
-    <q-item clickable class="room-user">
+    <q-item v-if="visible" clickable class="room-user">
         <q-avatar size="30px" class="q-mr-sm">
             <img :src=avatar>
         </q-avatar>
@@ -8,9 +8,13 @@
         <!-- STATUS -->
         <div class="status" :class=status></div>
         <q-menu touch-position context-menu anchor="top end" self="top start">
-            <q-item clickable class="warning text-bold">Kick user</q-item>
+            <q-item clickable v-close-popup>
+                <q-item-section class="warning" @click="removeUser">Kick user</q-item-section>
+            </q-item>
             <q-separator />
-            <q-item clickable class="negative text-bold">Ban user</q-item>
+            <q-item clickable v-close-popup>
+                <q-item-section class="negative" @click="removeUser">Ban user</q-item-section>
+            </q-item>
         </q-menu>
     </q-item>
 </template>
@@ -20,6 +24,11 @@ import { defineComponent } from 'vue';
 
 export default defineComponent({
     name: 'RoomUser',
+    data() {
+        return {
+            visible: true,
+        }
+    },
     props: {
         name: {
             type: String,
@@ -33,7 +42,12 @@ export default defineComponent({
             type: String,
             default: ''
         },
-
+    },
+    methods: {
+        removeUser() {
+            this.visible = false;
+            console.log('User removed');
+        },
     }
 });
 </script>
