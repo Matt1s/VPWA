@@ -126,6 +126,11 @@ export default defineComponent({
   overflow-y: scroll;
 }
 
+/* hide scrollbar */
+.chat-view::-webkit-scrollbar {
+  display: none;
+}
+
 .writing-view {
   height: 10vh;
   width: 100%;
