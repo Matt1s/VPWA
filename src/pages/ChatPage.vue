@@ -7,7 +7,7 @@
         <q-icon name="more" size="1.5rem" />
         <span class="q-ml-sm">Loading more messages</span>
       </q-banner>
-      <div class="row flex message-holder" :class="message.side === 'left' ? 'message-left' : 'message-right' "
+      <div class="row flex message-holder" :class="message.side === 'left' ? 'message-left' : 'message-right'"
         v-for="(message, index) in messages" :key="index">
         <Message :text="message.text" :created_at="message.created_at" :side="message.side" :typing=message.typing
           :mention=message.mention />
@@ -74,7 +74,7 @@ export default defineComponent({
       let mentionDetected = false;
       let newText = text.split(' ')
       /* check for mentions */
-      newText.forEach((word: string, index) => {
+      newText.forEach((word: string) => {
         if (word.startsWith('@')) {
           console.log('Mention detected');
           mentionDetected = true;
