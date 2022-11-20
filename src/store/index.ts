@@ -9,6 +9,9 @@ import {
 import auth from './module-auth'
 import type { AuthStateInterface } from './module-auth/state'
 
+import channels from './module-channels'
+import type { ChannelsStateInterface } from './module-channels/state'
+
 /*
  * If not building with SSR mode, you can
  * directly export the Store instantiation;
@@ -22,7 +25,8 @@ export interface StateInterface {
   // Define your own store structure, using submodules if needed
   // example: ExampleStateInterface;
   // Declared as unknown to avoid linting issue. Best to strongly type as per the line above.
-  auth: AuthStateInterface
+  auth: AuthStateInterface,
+  channels: ChannelsStateInterface
 }
 
 // provide typings for `this.$store`
@@ -38,7 +42,8 @@ export const storeKey: InjectionKey<VuexStore<StateInterface>> = Symbol('vuex-ke
 export default store(function (/* { ssrContext } */) {
   const Store = createStore<StateInterface>({
     modules: {
-      auth
+      auth,
+      channels
     },
 
     // enable strict mode (adds overhead!)
