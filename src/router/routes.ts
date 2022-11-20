@@ -1,29 +1,34 @@
-import { RouteRecordRaw } from 'vue-router';
+import { RouteRecordRaw } from 'vue-router'
 
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    component: () => import('layouts/ToolbarLayout.vue'),
-    children: [
-      { path: '/channel-1', component: () => import('pages/ChatPage.vue') },
-      { path: '/channel-2', component: () => import('pages/ChatPage.vue') },
-      { path: '/channel-3', component: () => import('pages/ChatPage.vue') },
-      { path: '/channel-4', component: () => import('pages/ChatPage.vue') },
-      { path: '/channel-5', component: () => import('pages/ChatPage.vue') },
-    ],
+    redirect: () => ({ name: 'home' })
   },
   {
-    path: '/login',
-    component: () => import('layouts/SimpleLayout.vue'),
-    children: [{ path: '', component: () => import('pages/LoginPage.vue') }],
+    path: '/auth',
+    component: () => import('layouts/MainLayout.vue'),
+    children: [
+      { path: 'register', name: 'register', meta: { guestOnly: true }, component: () => import('pages/RegisterPage.vue') },
+      { path: 'login', name: 'login', meta: { guestOnly: true }, component: () => import('pages/LoginPage.vue') }
+    ]
+  },
+  {
+    path: '/channels',
+    // channels requires auth
+    meta: { requiresAuth: true },
+    component: () => import('layouts/MainLayout.vue'),
+    children: [
+      { path: '', name: 'home', component: () => import('src/pages/ChatPage.vue') }
+    ]
   },
 
   // Always leave this as last one,
   // but you can also remove it
   {
     path: '/:catchAll(.*)*',
-    component: () => import('pages/ErrorNotFound.vue'),
-  },
-];
+    component: () => import('pages/ErrorNotFound.vue')
+  }
+]
 
-export default routes;
+export default routes

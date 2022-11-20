@@ -18,38 +18,38 @@
         </q-menu>
     </q-item>
 </template>
-  
+
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent } from 'vue'
 
 export default defineComponent({
-    name: 'RoomUser',
-    data() {
-        return {
-            visible: true,
-        }
-    },
-    props: {
-        name: {
-            type: String,
-            required: true
-        },
-        avatar: {
-            type: String,
-            default: '#'
-        },
-        status: {
-            type: String,
-            default: ''
-        },
-    },
-    methods: {
-        removeUser() {
-            this.visible = false;
-            console.log('User removed');
-        },
+  name: 'RoomUser',
+  data () {
+    return {
+      visible: true
     }
-});
+  },
+  props: {
+    name: {
+      type: String,
+      required: true
+    },
+    avatar: {
+      type: String,
+      default: '#'
+    },
+    status: {
+      type: String,
+      default: ''
+    }
+  },
+  methods: {
+    removeUser () {
+      this.visible = false
+      console.log('User removed')
+    }
+  }
+})
 </script>
 
 <style scoped>
@@ -79,4 +79,3 @@ export default defineComponent({
     background-color: grey;
 }
 </style>
-  

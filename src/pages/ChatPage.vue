@@ -33,18 +33,18 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import Message from 'src/components/Message.vue'
+import MessageSent from 'src/components/MessageSent.vue'
 import { date } from 'quasar'
-let dateNow = Date.now()
+const dateNow = Date.now()
 
 export default defineComponent({
   name: 'ChatPage',
 
   components: {
-    Message
+    MessageSent
   },
 
-  data() {
+  data () {
     return {
       messages: [] as Array<any>,
       typedMessage: '',
@@ -55,43 +55,42 @@ export default defineComponent({
   },
   methods: {
     /* on send message */
-    sendMessage() {
+    sendMessage () {
       console.log('send message')
-      if (this.typedMessage.length < 1) return;
-      this.messages.push({ text: this.typedMessage, created_at: this.messageTime, side: 'right' });
-      console.log(this.typedMessage);
+      if (this.typedMessage.length < 1) return
+      this.messages.push({ text: this.typedMessage, created_at: this.messageTime, side: 'right' })
+      console.log(this.typedMessage)
 
       /* if message starts with / then it is a command */
       if (this.typedMessage.startsWith('/')) {
-        console.log('Command detected');
+        console.log('Command detected')
         /* return command to parent */
-        this.$emit('command', this.typedMessage);
+        this.$emit('command', this.typedMessage)
       }
       this.checkMessagesCount()
-      this.typedMessage = '';
+      this.typedMessage = ''
     },
-    checkBeforeReceive(text: string, created_at: string, side: string, typing: boolean) {
-      let mentionDetected = false;
-      let newText = text.split(' ')
+    checkBeforeReceive (text: string, created_at: string, side: string, typing: boolean) {
+      let mentionDetected = false
+      const newText = text.split(' ')
       /* check for mentions */
       newText.forEach((word: string) => {
         if (word.startsWith('@')) {
-          console.log('Mention detected');
-          mentionDetected = true;
-
+          console.log('Mention detected')
+          mentionDetected = true
         }
-      });
-      console.log(newText);
-      this.messages.push({ text: text, created_at: created_at, side: side, typing: typing, mention: mentionDetected });
+      })
+      console.log(newText)
+      this.messages.push({ text, created_at, side, typing, mention: mentionDetected })
       console.log(mentionDetected)
       this.checkMessagesCount()
     },
-    testMessage() {
+    testMessage () {
       /* do something and after 1 second do something else */
 
-      this.isTyping = true;
+      this.isTyping = true
       setTimeout(() => {
-        this.isTyping = false;
+        this.isTyping = false
         /* notify */
         this.$q.notify({
           message: 'Mockup text',
@@ -106,9 +105,9 @@ export default defineComponent({
             { label: 'Dismiss', color: 'white', handler: () => { /* ... */ } }
           ]
         })
-      }, 2000);
+      }, 2000)
       /* generate 50% chance to receive a message */
-      let random = Math.floor(Math.random() * 2);
+      const random = Math.floor(Math.random() * 2)
       if (random === 1) {
         this.checkBeforeReceive('Mockup text', this.messageTime, 'left', false)
       } else {
@@ -116,13 +115,13 @@ export default defineComponent({
       }
       this.checkMessagesCount()
     },
-    checkMessagesCount() {
+    checkMessagesCount () {
       if (this.messages.length >= 10) {
-        //this.messages.shift();
+        // this.messages.shift();
         this.alert = true
         setTimeout(() => {
-          this.alert = false;
-        }, 2000);
+          this.alert = false
+        }, 2000)
       }
     }
   }

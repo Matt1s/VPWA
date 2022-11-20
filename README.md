@@ -1,39 +1,6 @@
-# VPWA - Slack klient
-### Matej Pakán & Jakub Taraba
+# Slack IRC (slack-irc-client)
 
-- - -
-## DIZAJN
-[Figma view design](https://www.figma.com/file/L0qVVekROBvMgypULyOgra/VPWA---Slack-IRC?node-id=0%3A1)
-
-- - -
-## TO DO LIST:
-2. týždeň 
-- vytvoriť spustiteľnú Quasar appku ✔️
-- checknúť .gitignore ✔️   
-- spraviť figma dizajn podľa Quasar komponentov a zadania ✔️
-
-3. týždeň 
-- premýšľať nad DB modelom + UML notácia ✔️
-
-4. týždeň
-- Vytvorenie WIP fyzického dátového modelu ✔️
-- Vytvorenie dátového logického modelu 
-- Login screen + Routing + Main screen (core)
-
-## Čo robiť 
-- vytvorenie app nie je cez Vue.js ale cez Quasar
-- používať Quasar knižnicu komponentov (looks like a bootstrap really
- - používať Single-File Components (script, template, style) v jednom súbore 
-## Poznámky
-- Quasar CLI
-
-# PRI DOKUMENTÁCII NEZABUDNÚŤ
-- Zazdrojovať fonty a použité obrázky 
-
-
-# Slack IRC (slack-irc)
-
-VPWA Project
+Slack IRC real-time communication platform 
 
 ## Install the dependencies
 ```bash
@@ -46,10 +13,6 @@ npm install
 ```bash
 quasar dev
 ```
-or 
-```bash
-npx quasar dev
-```
 
 
 ### Lint the files
@@ -57,14 +20,6 @@ npx quasar dev
 yarn lint
 # or
 npm run lint
-```
-
-
-### Format the files
-```bash
-yarn format
-# or
-npm run format
 ```
 
 

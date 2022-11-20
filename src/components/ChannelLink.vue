@@ -32,8 +32,6 @@
       </q-icon>
     </q-item-section>
 
-
-
     <q-menu touch-position context-menu>
       <q-list dense style="min-width: 100px">
         <q-item clickable v-close-popup>
@@ -68,7 +66,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent } from 'vue'
 
 export default defineComponent({
   name: 'ChannelLink',
@@ -93,27 +91,27 @@ export default defineComponent({
       default: 'public'
     }
   },
-  data() {
+  data () {
     return {
       visible: true,
       pending: 'pending',
       renameDialog: false,
       newTitle: ''
-    };
+    }
   },
   methods: {
-    removeChannel() {
-      this.visible = false;
+    removeChannel () {
+      this.visible = false
     },
-    addChannel() {
-      this.pending = '';
+    addChannel () {
+      this.pending = ''
     },
-    openRenameDialog() {
-      this.renameDialog = true;
-      console.log('rename dialog opened');
+    openRenameDialog () {
+      this.renameDialog = true
+      console.log('rename dialog opened')
     }
   }
-});
+})
 </script>
 
 <style lang="scss">

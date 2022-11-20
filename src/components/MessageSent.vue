@@ -36,62 +36,62 @@
         </q-chat-message>
     </div>
 </template>
-  
+
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent } from 'vue'
 
 export default defineComponent({
-    name: 'Message',
-    props: {
-        side: {
-            type: String,
-            default: 'left'
-        },
-        author: {
-            type: String,
-            default: 'User'
-        },
-        text: {
-            type: String,
-            default: ''
-        },
-        created_at: {
-            type: String,
-            default: ''
-        },
-        avatar: {
-            type: String,
-            default: 'https://cdn.quasar.dev/img/avatar.png'
-        },
-        typing: {
-            type: Boolean,
-            default: false
-        },
-        mention: {
-            type: Boolean,
-            default: false
-        }
+  name: 'MessageSent',
+  props: {
+    side: {
+      type: String,
+      default: 'left'
     },
-    data() {
-        return {
-            typingState: this.typing,
-            dialog: false,
-        }
+    author: {
+      type: String,
+      default: 'User'
     },
-    mounted() {
-        setTimeout(() => {
-            this.typingState = false;
-        }, 2000);
-        /* see all props */
-        console.log(this.$props);
+    text: {
+      type: String,
+      default: ''
     },
-    methods: {
-        showDialog() {
-            console.log('show dialog');
-            this.dialog = true;
-        }
+    created_at: {
+      type: String,
+      default: ''
+    },
+    avatar: {
+      type: String,
+      default: 'https://cdn.quasar.dev/img/avatar.png'
+    },
+    typing: {
+      type: Boolean,
+      default: false
+    },
+    mention: {
+      type: Boolean,
+      default: false
     }
-});
+  },
+  data () {
+    return {
+      typingState: this.typing,
+      dialog: false
+    }
+  },
+  mounted () {
+    setTimeout(() => {
+      this.typingState = false
+    }, 2000)
+    /* see all props */
+    console.log(this.$props)
+  },
+  methods: {
+    showDialog () {
+      console.log('show dialog')
+      this.dialog = true
+    }
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -101,4 +101,3 @@ export default defineComponent({
 
 }
 </style>
-  

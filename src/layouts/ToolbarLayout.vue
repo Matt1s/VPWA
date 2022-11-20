@@ -126,13 +126,13 @@ const users = [
     name: 'TestUser',
     avatar: 'https://cdn.quasar.dev/img/avatar.png',
     status: 'offline'
-  },
+  }
 ]
 
 const channelList = [
   {
     title: 'New channel',
-    channel_type: 'invitation',
+    channel_type: 'invitation'
   },
   {
     title: 'General',
@@ -147,7 +147,7 @@ const channelList = [
   {
     title: 'Marketing',
     link: '/channel-3',
-    channel_type: 'public',
+    channel_type: 'public'
   },
   {
     title: 'Design',
@@ -168,7 +168,7 @@ export default defineComponent({
     ChannelLink,
     ChatPage
   },
-  setup() {
+  setup () {
     const leftDrawerOpen = ref(true)
     const rightDrawerOpen = ref(false)
     const router = useRouter()
@@ -178,18 +178,18 @@ export default defineComponent({
     }
     return {
       leftDrawerOpen,
-      toggleLeftDrawer() {
+      toggleLeftDrawer () {
         leftDrawerOpen.value = !leftDrawerOpen.value
       },
       rightDrawerOpen,
-      toggleRightDrawer() {
+      toggleRightDrawer () {
         rightDrawerOpen.value = !rightDrawerOpen.value
       },
-      goToLogin,
+      goToLogin
 
     }
   },
-  data() {
+  data () {
     return {
       changeStatus: false,
       status: 'online',
@@ -200,9 +200,9 @@ export default defineComponent({
     }
   },
   methods: {
-    analyzeCommand(command: string) {
-      let availableCommands = ['list', 'cancel', 'create']
-      let commandName = command.split('/')[1]
+    analyzeCommand (command: string) {
+      const availableCommands = ['list', 'cancel', 'create']
+      const commandName = command.split('/')[1]
       console.log('analysing command', commandName)
       if (availableCommands.includes(commandName)) {
         if (commandName === 'list') {
@@ -210,7 +210,6 @@ export default defineComponent({
           this.toggleRightDrawer()
         } else if (commandName === 'cancel') {
           console.log('cancel command')
-
         } else if (commandName === 'create') {
           console.log('create command')
           this.createChannelDialog = true
@@ -219,15 +218,15 @@ export default defineComponent({
         this.$q.notify({
           message: 'Wrong command',
           color: 'negative',
-          position: 'top-right',
+          position: 'top-right'
         })
       }
     },
-    captureCommands(command: string) {
+    captureCommands (command: string) {
       console.log('received command', command)
       this.analyzeCommand(command)
     },
-    saveNewChannel() {
+    saveNewChannel () {
       console.log('saving new channel')
       this.createChannelDialog = false
       this.channelList.push({
@@ -235,9 +234,8 @@ export default defineComponent({
         link: '/channel-new',
         channel_type: 'public'
       })
-
     }
-  },
+  }
 })
 </script>
 
