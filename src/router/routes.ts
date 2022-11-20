@@ -19,7 +19,7 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true },
     component: () => import('layouts/MainLayout.vue'),
     children: [
-      { path: '', name: 'home', component: () => import('src/pages/ChatPage.vue') }
+      { path: '', name: 'home', component: () => import('src/pages/ChannelPage.vue') }
     ]
   },
 

@@ -104,7 +104,7 @@ import { useRouter } from 'vue-router'
 import { defineComponent, ref } from 'vue'
 import RoomUser from 'src/components/RoomUser.vue'
 import ChannelLink from 'src/components/ChannelLink.vue'
-import ChatPage from 'src/pages/ChatPage.vue'
+import ChatPage from 'src/pages/ChannelPage.vue'
 
 const users = [
   {
