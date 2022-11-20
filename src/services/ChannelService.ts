@@ -10,6 +10,7 @@ class ChannelSocketManager extends SocketManager {
 
     this.socket.on('message', (message: SerializedMessage) => {
       store.commit('channels/NEW_MESSAGE', { channel, message })
+      console.log('ChannelSocketManager new message', message)
     })
   }
 

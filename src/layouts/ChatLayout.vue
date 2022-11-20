@@ -122,6 +122,7 @@ export default defineComponent({
     async send () {
       this.loading = true
       await this.addMessage({ channel: this.activeChannel, message: this.message })
+      console.log('Message sent: ', this.message, 'Channel: ', this.activeChannel)
       this.message = ''
       this.loading = false
     },
