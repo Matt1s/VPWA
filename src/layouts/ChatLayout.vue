@@ -1,60 +1,38 @@
 <template>
-    <div class="WAL position-relative bg-grey-4" :style="{ height: $q.screen.height + 'px' }">
+    <div class="WAL position-relative" :style="{ height: $q.screen.height + 'px' }">
       <q-layout view="lHh Lpr lFf" class="WAL__layout shadow-3" container>
         <q-header elevated>
-          <q-toolbar class="bg-grey-3 text-black">
-            <q-btn
-              round
-              flat
-              icon="keyboard_arrow_left"
-              class="WAL__drawer-open q-mr-sm"
-              @click="leftDrawerOpen = !leftDrawerOpen"
-            />
+      <q-toolbar class="top-toolbar">
+        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
 
-            <q-btn round flat>
-              <q-avatar color="primary" text-color="white">G</q-avatar>
-            </q-btn>
+          <small class="toolbar-text">{{activeChannel ? "#"+activeChannel : 'no channel selected'}}</small>
 
-            <span class="q-subtitle-1 q-pl-md">
-              {{ activeChannel }}
-            </span>
-          </q-toolbar>
-        </q-header>
+        <!--div>Pakán & Taraba</div-->
 
-        <q-drawer
-          v-model="leftDrawerOpen"
-          show-if-above
-          bordered
-          :breakpoint="690"
-        >
-          <q-toolbar class="bg-grey-3">
-            <q-avatar class="cursor-pointer">
-              <img src="https://cdn.quasar.dev/logo-v2/svg/logo.svg" />
-            </q-avatar>
+        <q-btn flat dense round icon="info" aria-label="info" @click="toggleRightDrawer" />
+      </q-toolbar>
+    </q-header>
 
-            <q-space />
-
-            <q-btn round flat icon="more_vert">
-              <q-menu auto-close :offset="[110, 8]">
-                <q-list style="min-width: 150px">
-                  <q-item clickable @click="logout">
-                    <q-item-section>Logout</q-item-section>
-                  </q-item>
-                </q-list>
-              </q-menu>
-            </q-btn>
-
-            <q-btn
-              round
-              flat
-              icon="close"
-              class="WAL__drawer-close"
-              @click="leftDrawerOpen = !leftDrawerOpen"
-            />
-          </q-toolbar>
-
-          <q-scroll-area style="height: calc(100% - 100px)">
-            <q-list>
+    <!-- MOJ DRAWER -->
+    <q-drawer v-model="leftDrawerOpen" show-if-above :width="300" :breakpoint="800">
+      <q-btn round flat icon="more_vert">
+        <q-menu auto-close :offset="[110, 8]">
+          <q-list style="min-width: 150px">
+            <q-item clickable @click="logout">
+              <q-item-section>Logout</q-item-section>
+            </q-item>
+          </q-list>
+        </q-menu>
+      </q-btn>
+      <q-scroll-area class="left-drawer-scroll-area">
+        <q-list>
+          <q-item-label header class="flex justify-between align-center">
+            <p class="q-ma-none text-black flex justify-center items-center">Rooms</p>
+            <!-- CREATE ICON -->
+            <q-btn style="background-color: black" dense flat icon="add"
+              @click="createChannelDialog = !createChannelDialog" />
+          </q-item-label>
+          <q-list>
               <q-item
                 v-for="(channel, index) in channels"
                 :key="index"
@@ -79,15 +57,76 @@
                 </q-item-section>
               </q-item>
             </q-list>
-          </q-scroll-area>
-        </q-drawer>
+          <ChannelLink v-for="link in channelList" :key="link.title" v-bind="link" exact />
+        </q-list>
+      </q-scroll-area>
+
+      <q-img class="absolute-top" src="https://cdn.quasar.dev/img/material.png" style="height: 150px">
+        <div class="absolute-bottom bg-transparent">
+          <q-avatar size="56px" class="q-mb-sm">
+            <img src="https://cdn.quasar.dev/img/boy-avatar.png">
+          </q-avatar>
+          <div class="text-weight-bold">User</div>
+        </div>
+      </q-img>
+    </q-drawer>
+
+    <!-- RIGHT DRAWER -->
+    <q-drawer class="d-details" v-model="rightDrawerOpen" show-if-above bordered side="right">
+      <q-list>
+        <q-item-label header>
+          Users
+        </q-item-label>
+        <RoomUser v-for="user in users" :key="user.name" v-bind="user" />
+      </q-list>
+      <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
+    </q-drawer>
 
         <q-page-container class="bg-grey-2">
-          <router-view />
+          <router-view/>
         </q-page-container>
 
+          <!-- CREATE CHANNEL DIALOG -->
+          <q-dialog v-model="createChannelDialog" position="top">
+            <q-card>
+              <q-card-section>
+                <div class="text-h6">Create channel</div>
+              </q-card-section>
+
+              <q-card-section class="q-pt-none">
+                <q-input v-model="channelName" label="Channel name" />
+              </q-card-section>
+
+              <q-card-actions align="center">
+                <q-btn label="Cancel" color="primary" v-close-popup />
+                <q-btn label="Confirm" color="primary" @click="saveNewChannel" v-close-popup />
+              </q-card-actions>
+            </q-card>
+          </q-dialog>
+
+            <!-- STATUS DIALOG -->
+          <q-dialog v-model="changeStatus" position="bottom">
+            <q-card>
+              <q-card-section>
+                <div class="text-h6">Alert</div>
+              </q-card-section>
+
+              <q-card-section class="q-pt-none list-radio-btn">
+                <!-- RADIO BUTTONS -->
+                <q-radio v-model="status" val="online" label="Online" />
+                <q-radio v-model="status" val="dnd" label="Do not disturb" />
+                <q-radio v-model="status" val="offline" label="Offline" />
+              </q-card-section>
+
+              <q-card-actions align="center">
+                <q-btn label="Cancel" color="primary" v-close-popup />
+                <q-btn label="Confirm" color="primary" v-close-popup />
+              </q-card-actions>
+            </q-card>
+          </q-dialog>
+
         <q-footer>
-          <q-toolbar class="bg-grey-3 text-black row">
+          <q-toolbar class="text-black row">
             <q-input v-model="message" :disable="loading" @keydown.enter.prevent="send" rounded outlined dense class="WAL__field col-grow q-mr-sm" bg-color="white" placeholder="Type a message" />
             <q-btn :disable="loading" @click="send" round flat icon="send" />
           </q-toolbar>
@@ -97,16 +136,98 @@
   </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { defineComponent, ref } from 'vue'
+import RoomUser from '../components/RoomUser.vue'
+import ChannelLink from '../components/ChannelLink.vue'
 import { mapActions, mapGetters, mapMutations } from 'vuex'
+
+const users = [
+  {
+    name: 'Kubo',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'online'
+  },
+  {
+    name: 'Matej',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'dnd'
+  },
+  {
+    name: 'Martin',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'online'
+  },
+  {
+    name: 'TestUser',
+    avatar: 'https://cdn.quasar.dev/img/avatar.png',
+    status: 'offline'
+  }
+]
+
+const channelList = [
+  {
+    title: 'New channel',
+    channel_type: 'invitation'
+  },
+  {
+    title: 'General',
+    link: '/channel-1',
+    channel_type: 'public'
+  },
+  {
+    title: 'Development',
+    link: '/channel-2',
+    channel_type: 'private'
+  },
+  {
+    title: 'Marketing',
+    link: '/channel-3',
+    channel_type: 'public'
+  },
+  {
+    title: 'Design',
+    link: '/channel-4',
+    channel_type: 'private'
+  },
+  {
+    title: 'School',
+    link: '/channel-5',
+    channel_type: 'public'
+  }
+]
 
 export default defineComponent({
   name: 'ChatLayout',
+  components: {
+    RoomUser,
+    ChannelLink
+  },
+
+  setup () {
+    const leftDrawerOpen = ref(true)
+    const rightDrawerOpen = ref(false)
+    return {
+      leftDrawerOpen,
+      rightDrawerOpen,
+      toggleLeftDrawer () {
+        leftDrawerOpen.value = !leftDrawerOpen.value
+      },
+      toggleRightDrawer () {
+        rightDrawerOpen.value = !rightDrawerOpen.value
+      }
+    }
+  },
+
   data () {
     return {
-      leftDrawerOpen: false,
+      changeStatus: false,
+      status: 'online',
       message: '',
-      loading: false
+      loading: false,
+      channelList,
+      users,
+      createChannelDialog: false,
+      channelName: ''
     }
   },
   computed: {
@@ -119,6 +240,15 @@ export default defineComponent({
     }
   },
   methods: {
+    saveNewChannel () {
+      console.log('saving new channel')
+      this.createChannelDialog = false
+      this.channelList.push({
+        title: this.channelName,
+        link: '/channel-new',
+        channel_type: 'public'
+      })
+    },
     async send () {
       this.loading = true
       await this.addMessage({ channel: this.activeChannel, message: this.message })
@@ -141,19 +271,13 @@ export default defineComponent({
   height: 100%
   padding-top: 20px
   padding-bottom: 20px
-  &:before
-    content: ''
-    height: 127px
-    position: fixed
-    top: 0
-    width: 100%
-    background-color: #009688
+  background-image: url('../assets/images/back-login-desktop.jpg')
   &__layout
     margin: 0 auto
     z-index: 4000
     height: 100%
     width: 90%
-    max-width: 950px
+    max-width: 1400px
     border-radius: 5px
   &__field.q-field--outlined .q-field__control:before
     border: none
@@ -175,4 +299,65 @@ export default defineComponent({
 .conversation__more
   margin-top: 0!important
   font-size: 1.4rem
+
+</style>
+
+<style lang="scss">
+.left-drawer-scroll-area {
+  height: calc(100% - 150px);
+  margin-top: 100px;
+  background-color: $text;
+  box-shadow: 2px 0 5px 0 rgba(0, 0, 0, 0.26);
+}
+
+.q-layout {
+  background-color: $primary;
+}
+
+.q-drawer--right {
+  background-color: transparent;
+  color: $text;
+  padding: 1rem;
+}
+
+.d-rooms {
+  background-color: $secondary;
+}
+
+.d-details {
+  background-color: $secondary;
+  color: $text;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  & .q-list {
+    width: 100%;
+  }
+
+  .btn-logout {
+    width: 100%;
+    background-color: red !important;
+  }
+}
+
+.btn-change-status {
+  margin-top: auto;
+  margin-bottom: 1rem;
+}
+.q-footer{
+  background-color: $secondary;
+}
+.toolbar-text{
+  color: white;
+  font-size: 1em
+}
+.top-toolbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
 </style>

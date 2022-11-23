@@ -24,8 +24,19 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     })
   },
   async addMessage ({ commit }, { channel, message }: { channel: string, message: RawMessage }) {
+    console.log(message)
     const newMessage = await channelService.in(channel)?.addMessage(message)
     commit('NEW_MESSAGE', { channel, message: newMessage })
+  },
+  async loadMoreMessages ({ commit }, { channel, message }: { channel: string, message: RawMessage }) {
+    try {
+      commit('LOADING_START')
+      const messages = await channelService.in(channel)?.loadMoreMessages(channel, message)
+      commit('LOAD_MORE_MESSAGES', { channel, messages })
+    } catch (err) {
+      commit('LOADING_ERROR', err)
+      throw err
+    }
   }
 }
 

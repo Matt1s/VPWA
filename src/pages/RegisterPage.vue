@@ -27,7 +27,7 @@
                 </q-card-section>
 
                 <q-card-actions align="between">
-                    <q-btn label="Login" size="sm" flat :to="{ name: 'login' }"></q-btn>
+                    <q-btn label="Login" size="sm" flat :to="{ name: 'login' }" class="login-secondary"></q-btn>
                     <q-btn label="Register" color="primary" :loading="loading" @click="onSubmit" />
                 </q-card-actions>
             </q-form>
@@ -62,3 +62,9 @@ export default defineComponent({
   }
 })
 </script>
+
+<style>
+  .login-secondary span{
+    color: black
+  }
+  </style>

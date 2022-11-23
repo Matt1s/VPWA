@@ -14,7 +14,8 @@ export default defineComponent({
   name: 'ChannelPage',
   computed: {
     messages (): SerializedMessage[] {
-      return this.$store.getters['channels/currentMessages']
+      const messages = this.$store.getters['channels/currentMessages']
+      return messages
     }
   }
 })

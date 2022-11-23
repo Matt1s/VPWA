@@ -24,6 +24,15 @@ const mutation: MutationTree<ChannelsStateInterface> = {
   },
   NEW_MESSAGE (state, { channel, message }: { channel: string, message: SerializedMessage }) {
     state.messages[channel].push(message)
+  },
+  LOAD_MORE_MESSAGES (state, { channel, messages }: { channel: string, messages: SerializedMessage[] }) {
+    state.loading = false
+
+    console.log('LOAD_MORE_MESSAGES OLD', state.messages[channel])
+    if (messages.length > 0) {
+      state.messages[channel] = messages.reverse().concat(state.messages[channel])
+      console.log('LOAD_MORE_MESSAGES NEW', state.messages[channel])
+    }
   }
 }
 
