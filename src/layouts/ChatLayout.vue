@@ -247,7 +247,7 @@ export default defineComponent({
       const user = this.$store.state.auth.user
       try {
         if (user != null) {
-          return user.email
+          return user.nickname
         } else {
           return 'Not logged in'
         }

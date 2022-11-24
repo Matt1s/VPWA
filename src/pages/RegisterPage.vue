@@ -10,6 +10,7 @@
             <q-form ref="form" class="q-gutter-md">
                 <q-card-section>
                     <q-input name="email" id="email" v-model.trim="form.email" type="email" label="Email" autofocus />
+                    <q-input name="nickname" id="nickname" v-model.trim="form.nickname" label="Nickname" />
                     <q-input id="password" name="password" v-model="form.password" label="Password"
                         :type="showPassword ? 'text' : 'password'" bottom-slots>
                         <template v-slot:append>
@@ -43,7 +44,7 @@ export default defineComponent({
   name: 'RegisterPage',
   data () {
     return {
-      form: { email: '', password: '', passwordConfirmation: '' },
+      form: { email: '', nickname: '', password: '', passwordConfirmation: '' },
       showPassword: false
     }
   },
