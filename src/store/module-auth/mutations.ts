@@ -10,6 +10,8 @@ const mutation: MutationTree<AuthStateInterface> = {
   AUTH_SUCCESS (state, user: User | null) {
     state.status = 'success'
     state.user = user
+    /* set user to local storage */
+    localStorage.setItem('user', JSON.stringify(user))
   },
   AUTH_ERROR (state, errors) {
     state.status = 'error'

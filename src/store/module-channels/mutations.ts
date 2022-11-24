@@ -3,6 +3,7 @@ import { MutationTree } from 'vuex'
 import { ChannelsStateInterface } from './state'
 
 const mutation: MutationTree<ChannelsStateInterface> = {
+
   LOADING_START (state) {
     state.loading = true
     state.error = null
@@ -26,6 +27,13 @@ const mutation: MutationTree<ChannelsStateInterface> = {
     state.active = channel
   },
   NEW_MESSAGE (state, { channel, message }: { channel: string, message: SerializedMessage }) {
+    /* check if message contains @username */
+    console.log('NEW_MESSAGE: ', message)
+    const currentUser = JSON.parse(localStorage.getItem('user') || '{}')
+    if (message.content.includes('@' + currentUser.nickname)) {
+      message.mentioned = true
+      console.log('MENTIONED!')
+    }
     state.messages[channel].push(message)
   },
   LOAD_MORE_MESSAGES (state, { channel, messages }: { channel: string, messages: SerializedMessage[] }) {

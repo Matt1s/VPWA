@@ -53,6 +53,9 @@ const actions: ActionTree<AuthStateInterface, StateInterface> = {
       commit('AUTH_SUCCESS', null)
       // remove api token and notify listeners
       authManager.removeToken()
+
+      // remove user from local storage
+      localStorage.removeItem('user')
     } catch (err) {
       commit('AUTH_ERROR', err)
       throw err

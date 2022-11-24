@@ -1,5 +1,5 @@
 <template>
-    <div class="message q-pa-md row justify-center">
+    <div class="message q-pa-md row" :class="(side === 'right') ? 'justify-end' : 'justify-start'">
         <q-chat-message v-if="typingState" :bg-color="(side === 'left') ? 'secondary' : 'blue'"
             :sent="(side === 'right') ? true : false" @click="showDialog">
             <q-spinner-dots size="2rem" />
@@ -26,13 +26,10 @@
             :sent="(side === 'right') ? true : false" text-color="white"
             :bg-color="(side === 'left') ? 'secondary' : 'blue'">
             <template v-slot:name>
-                <p class="q-ma-none">{{author}}</p>
+                <p class="q-ma-none text-black">{{author}}</p>
             </template>
             <template v-slot:stamp>
                 <small class="text-white">{{created_at}}</small></template>
-            <template v-slot:avatar>
-                <img class="q-message-avatar q-message-avatar--sent q-mx-sm" :src="avatar">
-            </template>
         </q-chat-message>
     </div>
 </template>
@@ -97,7 +94,6 @@ export default defineComponent({
 <style lang="scss" scoped>
 .mentioned {
     font-weight: bold;
-    border-bottom: 5px solid #f44336;
-
+    background-color: #f44336;
 }
 </style>

@@ -68,7 +68,7 @@ module.exports = {
 
     // disable camelcase rule
     'camelcase': 'off',
-
+    '@typescript-eslint/no-explicit-any': 'off',
     'vue/multi-word-component-names': ['error', {
       'ignores': ['default']
     }],

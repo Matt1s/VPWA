@@ -25,7 +25,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     })
   },
   async addMessage ({ commit }, { channel, message }: { channel: string, message: RawMessage }) {
-    console.log(message)
+    console.log('add message:', channel, message)
     const newMessage = await channelService.in(channel)?.addMessage(message)
     commit('NEW_MESSAGE', { channel, message: newMessage })
   },

@@ -9,5 +9,7 @@ export interface SerializedMessage {
   createdAt: string,
   updatedAt: string,
   id: number,
-  author: User
+  author: User,
+  mentioned: boolean
+
 }

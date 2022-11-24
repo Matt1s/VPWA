@@ -8,14 +8,15 @@
         @click="loadMoreMessagesClicked"
     />
     <q-scroll-area ref="area" style="width: 100%; height: calc(100vh - 150px)">
-      <div style="width: 100%; max-width: 400px; margin: 0 auto;">
-        <q-chat-message v-for="message in messages"
+      <div style="width: 100%; margin: 0 auto;">
+        <MessageSent v-for="message in messages"
           :key="message.id"
           :name="message.author.email"
-          :text="[message.content]"
+          :text="message.content"
           :stamp="message.createdAt"
-          :sent="isMine(message)"
-        />
+          :side="isMine(message)"
+          :mention="message.mentioned"
+        ></MessageSent>
       </div>
     </q-scroll-area>
   </template>
@@ -25,9 +26,13 @@ import { QScrollArea } from 'quasar'
 import { SerializedMessage } from 'src/contracts'
 import { defineComponent, PropType } from 'vue'
 import { mapActions } from 'vuex'
+import MessageSent from './MessageSent.vue'
 
 export default defineComponent({
   name: 'ChannelMessagesComponent',
+  components: {
+    MessageSent
+  },
   props: {
     messages: {
       type: Array as PropType<SerializedMessage[]>,
@@ -58,8 +63,12 @@ export default defineComponent({
       area && area.setScrollPercentage('vertical', 1.1)
       this.onTop()
     },
-    isMine (message: SerializedMessage): boolean {
-      return message.author.id === this.currentUser
+    isMine (message: SerializedMessage): string {
+      if (message.author.id === this.currentUser) {
+        return 'right'
+      } else {
+        return 'left'
+      }
     },
     onTop () {
       console.log('onTop')

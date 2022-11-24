@@ -252,10 +252,37 @@ export default defineComponent({
         channel_type: 'public'
       })
     },
+    analyzeCommand (command: string) {
+      const availableCommands = ['list', 'cancel', 'create']
+      const commandName = command.split('/')[1]
+      console.log('analysing command', commandName)
+      if (availableCommands.includes(commandName)) {
+        if (commandName === 'list') {
+          console.log('list command')
+          this.toggleRightDrawer()
+        } else if (commandName === 'cancel') {
+          console.log('cancel command')
+        } else if (commandName === 'create') {
+          console.log('create command')
+          this.createChannelDialog = true
+        }
+      } else {
+        this.$q.notify({
+          message: 'Wrong command',
+          color: 'negative',
+          position: 'top-right'
+        })
+      }
+    },
     async send () {
       this.loading = true
-      await this.addMessage({ channel: this.activeChannel, message: this.message })
-      console.log('Message sent: ', this.message, 'Channel: ', this.activeChannel)
+
+      if (this.message.startsWith('/')) {
+        this.analyzeCommand(this.message)
+      } else if (this.message !== '') {
+        await this.addMessage({ channel: this.activeChannel, message: this.message })
+        console.log('Message sent: ', this.message, 'Channel: ', this.activeChannel)
+      }
       this.message = ''
       this.loading = false
     },
