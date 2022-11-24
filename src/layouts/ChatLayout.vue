@@ -82,7 +82,8 @@
         <q-item-label header>
           Users
         </q-item-label>
-        <RoomUser v-for="user in users" :key="user.name" v-bind="user" />
+        <!-- DISPLAY USERS -->
+        <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" />
       </q-list>
       <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
     </q-drawer>
@@ -146,29 +147,6 @@ import RoomUser from '../components/RoomUser.vue'
 import ChannelLink from '../components/ChannelLink.vue'
 import { mapActions, mapGetters, mapMutations } from 'vuex'
 
-const users = [
-  {
-    name: 'Kubo',
-    avatar: 'https://cdn.quasar.dev/img/avatar.png',
-    status: 'online'
-  },
-  {
-    name: 'Matej',
-    avatar: 'https://cdn.quasar.dev/img/avatar.png',
-    status: 'dnd'
-  },
-  {
-    name: 'Martin',
-    avatar: 'https://cdn.quasar.dev/img/avatar.png',
-    status: 'online'
-  },
-  {
-    name: 'TestUser',
-    avatar: 'https://cdn.quasar.dev/img/avatar.png',
-    status: 'offline'
-  }
-]
-
 const channelList = [
   {
     title: 'New channel',
@@ -230,7 +208,6 @@ export default defineComponent({
       message: '',
       loading: false,
       channelList,
-      users,
       createChannelDialog: false,
       channelName: ''
     }
@@ -253,6 +230,15 @@ export default defineComponent({
         }
       } catch (e) {
         return 'Not logged in'
+      }
+    },
+    channelUsers () {
+      const channel = this.$store.state.channels.active
+      if (channel) {
+        const users = this.$store.state.channels.users[channel] as any
+        return users
+      } else {
+        return []
       }
     }
   },

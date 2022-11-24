@@ -9,7 +9,8 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     try {
       commit('LOADING_START')
       const messages = await channelService.join(channel).loadMessages()
-      commit('LOADING_SUCCESS', { channel, messages })
+      const users = await channelService.in(channel)?.loadUsersInChannel()
+      commit('LOADING_SUCCESS', { channel, messages, users })
     } catch (err) {
       commit('LOADING_ERROR', err)
       throw err

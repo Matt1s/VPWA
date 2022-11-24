@@ -22,6 +22,11 @@ class ChannelSocketManager extends SocketManager {
     return this.emitAsync('loadMessages')
   }
 
+  public loadUsersInChannel (): Promise<SerializedMessage[]> {
+    console.log('ChannelService.ts loadChannelUsers')
+    return this.emitAsync('loadUsersInChannel')
+  }
+
   public loadMoreMessages (channel: string, message: RawMessage): Promise<SerializedMessage[]> {
     console.log(message)
     console.log('ChannelService loadMoreMessages')

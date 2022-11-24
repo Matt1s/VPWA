@@ -3,7 +3,8 @@ import { SerializedMessage } from 'src/contracts'
 export interface ChannelsStateInterface {
   loading: boolean,
   error: Error | null,
-  messages: { [channel: string]: SerializedMessage[] }
+  messages: { [channel: string]: SerializedMessage[] },
+  users: { [channel: string]: Array<any> },
   active: string | null
 }
 
@@ -12,6 +13,7 @@ function state (): ChannelsStateInterface {
     loading: false,
     error: null,
     messages: {},
+    users: {},
     active: null
   }
 }

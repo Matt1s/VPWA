@@ -1,9 +1,5 @@
 <template>
     <q-item v-if="visible" clickable class="room-user">
-        <q-avatar size="30px" class="q-mr-sm">
-            <img :src=avatar>
-        </q-avatar>
-
         <q-item-label>{{ name }}</q-item-label>
         <!-- STATUS -->
         <div class="status" :class=status></div>
@@ -33,10 +29,6 @@ export default defineComponent({
     name: {
       type: String,
       required: true
-    },
-    avatar: {
-      type: String,
-      default: '#'
     },
     status: {
       type: String,

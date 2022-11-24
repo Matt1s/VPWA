@@ -7,9 +7,12 @@ const mutation: MutationTree<ChannelsStateInterface> = {
     state.loading = true
     state.error = null
   },
-  LOADING_SUCCESS (state, { channel, messages }: { channel: string, messages: SerializedMessage[] }) {
+  LOADING_SUCCESS (state, { channel, messages, users }: { channel: string, messages: SerializedMessage[], users: Array<object> }) {
     state.loading = false
     state.messages[channel] = messages
+    state.users[channel] = users
+    console.log('USERS: ', users)
+    console.log('STATE USERS: ', state.users)
   },
   LOADING_ERROR (state, error) {
     state.loading = false
