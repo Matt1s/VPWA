@@ -11,9 +11,9 @@
       <div style="width: 100%; margin: 0 auto;">
         <MessageSent v-for="message in messages"
           :key="message.id"
-          :name="message.author.email"
+          :author="message.author.nickname"
           :text="message.content"
-          :stamp="message.createdAt"
+          :created_at="message.createdAt"
           :side="isMine(message)"
           :mention="message.mentioned"
         ></MessageSent>

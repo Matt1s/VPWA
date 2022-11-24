@@ -44,6 +44,10 @@ const mutation: MutationTree<ChannelsStateInterface> = {
       state.messages[channel] = messages.reverse().concat(state.messages[channel])
       console.log('LOAD_MORE_MESSAGES NEW', state.messages[channel])
     }
+  },
+  CHANNEL_CREATED (state, { channel }) {
+    state.loading = false
+    state.active = channel
   }
 }
 

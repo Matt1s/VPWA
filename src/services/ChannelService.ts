@@ -1,5 +1,6 @@
 import { RawMessage, SerializedMessage } from 'src/contracts'
 import { BootParams, SocketManager } from './SocketManager'
+import { api } from 'src/boot/axios'
 
 // creating instance of this class automatically connects to given socket.io namespace
 // subscribe is called with boot params, so you can use it to dispatch actions for socket events
@@ -74,6 +75,18 @@ class ChannelService {
 
   public in (name: string): ChannelSocketManager | undefined {
     return this.channels.get(name)
+  }
+
+  async create (name: string, userId: number): Promise<SerializedMessage> {
+    const response = await api.post('create', { name, userId })
+    const data = response.data
+
+    if (response.status === 200) {
+      /* inform all users that a new channel has been created */
+      return data
+    } else {
+      throw new Error(data)
+    }
   }
 }
 

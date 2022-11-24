@@ -29,7 +29,7 @@
                 <p class="q-ma-none text-black">{{author}}</p>
             </template>
             <template v-slot:stamp>
-                <small class="text-white">{{created_at}}</small></template>
+                <small class="text-white">{{timeSent(created_at)}}</small></template>
         </q-chat-message>
     </div>
 </template>
@@ -86,6 +86,10 @@ export default defineComponent({
     showDialog () {
       console.log('show dialog')
       this.dialog = true
+    },
+    timeSent (created_at : string) {
+      const date = new Date(created_at)
+      return date.toLocaleString()
     }
   }
 })

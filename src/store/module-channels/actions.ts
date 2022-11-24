@@ -38,6 +38,17 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
       commit('LOADING_ERROR', err)
       throw err
     }
+  },
+  async createChannel ({ commit }, { name, userId }: { name: string, userId: number }) {
+    try {
+      commit('LOADING_START')
+      console.log('createChannel:', name, userId)
+      await channelService.create(name, userId)
+      commit('CHANNEL_CREATED', { name })
+    } catch (err) {
+      commit('LOADING_ERROR', err)
+      throw err
+    }
   }
 }
 

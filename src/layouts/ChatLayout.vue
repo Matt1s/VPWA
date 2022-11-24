@@ -244,13 +244,17 @@ export default defineComponent({
   },
   methods: {
     saveNewChannel () {
-      console.log('saving new channel')
+      console.log('creating new channel:', this.channelName)
+
+      const currentUser = this.$store.state.auth.user
+      if (currentUser != null) {
+        this.$store.dispatch('channels/createChannel', {
+          name: this.channelName,
+          userId: currentUser.id
+        })
+      }
+
       this.createChannelDialog = false
-      this.channelList.push({
-        title: this.channelName,
-        link: '/channel-new',
-        channel_type: 'public'
-      })
     },
     analyzeCommand (command: string) {
       const availableCommands = ['list', 'cancel', 'create']
