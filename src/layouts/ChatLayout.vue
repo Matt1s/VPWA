@@ -60,13 +60,18 @@
           <ChannelLink v-for="link in channelList" :key="link.title" v-bind="link" exact />
         </q-list>
       </q-scroll-area>
-
+      <!-- LOGOUT -->
+      <q-btn class="absolute-bottom logout-button" outlined flat icon="warning">
+        <q-item class="logout-text" clickable @click="logout">
+          <q-item-section class="text-bold text-white">Logout</q-item-section>
+        </q-item>
+      </q-btn>
       <q-img class="absolute-top" src="https://cdn.quasar.dev/img/material.png" style="height: 150px">
         <div class="absolute-bottom bg-transparent">
           <q-avatar size="56px" class="q-mb-sm">
             <img src="https://cdn.quasar.dev/img/boy-avatar.png">
           </q-avatar>
-          <div class="text-weight-bold">User</div>
+          <div class="text-weight-bold">{{ currentUser }}</div>
         </div>
       </q-img>
     </q-drawer>
@@ -237,6 +242,18 @@ export default defineComponent({
     }),
     activeChannel () {
       return this.$store.state.channels.active
+    },
+    currentUser () {
+      const user = this.$store.state.auth.user
+      try {
+        if (user != null) {
+          return user.email
+        } else {
+          return 'Not logged in'
+        }
+      } catch (e) {
+        return 'Not logged in'
+      }
     }
   },
   methods: {
@@ -313,7 +330,12 @@ export default defineComponent({
 .q-layout {
   background-color: $primary;
 }
-
+.logout-button{
+  background-color: $negative;
+}
+.logout-text{
+  margin: 0
+}
 .q-drawer--right {
   background-color: transparent;
   color: $text;
