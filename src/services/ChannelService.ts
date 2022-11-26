@@ -40,7 +40,7 @@ class ChannelSocketManager extends SocketManager {
       id
     }
 
-    console.log('body:', body)
+    console.log('loading more messages with body:', body)
 
     /* send request */
     return this.emitAsync('loadMoreMessages', body)
