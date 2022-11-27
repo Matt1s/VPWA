@@ -243,29 +243,39 @@ export default defineComponent({
     }
   },
   methods: {
-    saveNewChannel () {
+    async saveNewChannel () {
       console.log('creating new channel:', this.channelName)
 
       const currentUser = this.$store.state.auth.user
       if (currentUser != null) {
-        this.$store.dispatch('channels/createChannel', {
+        await this.create({
           name: this.channelName,
           userId: currentUser.id
+        })
+        await this.$store.dispatch('channels/join', this.channelName, {
+          root: true
         })
       }
 
       this.createChannelDialog = false
     },
     analyzeCommand (command: string) {
-      const availableCommands = ['list', 'cancel', 'create']
+      const availableCommands = ['list', 'leave', 'cancel', 'create']
       const commandName = command.split('/')[1]
       console.log('analysing command', commandName)
+
+      const currentUser = this.$store.state.auth.user
+      const currentChannel = this.$store.state.channels.active
       if (availableCommands.includes(commandName)) {
         if (commandName === 'list') {
           console.log('list command')
           this.toggleRightDrawer()
         } else if (commandName === 'cancel') {
-          console.log('cancel command')
+          console.log('leave command', currentChannel, currentUser?.id)
+          this.leave({
+            channel: currentChannel,
+            userId: currentUser?.id
+          })
         } else if (commandName === 'create') {
           console.log('create command')
           this.createChannelDialog = true
@@ -294,7 +304,9 @@ export default defineComponent({
       setActiveChannel: 'SET_ACTIVE'
     }),
     ...mapActions('auth', ['logout']),
-    ...mapActions('channels', ['addMessage'])
+    ...mapActions('channels', ['addMessage']),
+    ...mapActions('channels', ['create']),
+    ...mapActions('channels', ['leave'])
   }
 })
 </script>

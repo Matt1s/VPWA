@@ -11,7 +11,9 @@ const actions: ActionTree<AuthStateInterface, StateInterface> = {
       const user = await authService.me()
       // join user to general channel - hardcoded for now
       if (user?.id !== state.user?.id) {
-        await dispatch('channels/join', 'general', { root: true })
+        // await dispatch('channels/join', 'general', { root: true })
+        await dispatch('channels/joinAll', user?.id, { root: true })
+        // join all channels user is in
       }
 
       commit('AUTH_SUCCESS', user)

@@ -2,7 +2,7 @@ import { ActionTree } from 'vuex'
 import { StateInterface } from '../index'
 import { ChannelsStateInterface } from './state'
 import { channelService } from 'src/services'
-import { RawMessage } from 'src/contracts'
+import { RawMessage, SerializedMessage } from 'src/contracts'
 
 const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   async join ({ commit }, channel: string) {
@@ -16,8 +16,26 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
       throw err
     }
   },
-  async leave ({ getters, commit }, channel: string | null) {
-    const leaving: string[] = channel !== null ? [channel] : getters.joinedChannels
+
+  async joinAll ({ commit, dispatch }, userId: number) {
+    const channels = await channelService.socketManager().loadChannels(userId)
+    channels.forEach((channel:any) => {
+      dispatch('join', channel.name)
+    })
+  },
+
+  async listChannels ({ commit }, userId: number) {
+    const channels = await channelService.listChannels(userId)
+    console.log('CHANNELS: ', channels)
+    return channels
+  },
+
+  async leave ({ getters, commit }, body: {channel: string, userId: number}) {
+    const leaving: string[] = body.channel !== null ? [body.channel] : getters.joinedChannels
+
+    console.log('LEAVING CHANNELS: ', body.channel, body.userId, leaving)
+
+    await channelService.in(body.channel)?.leaveChannel(body.channel, body.userId)
 
     leaving.forEach((c) => {
       channelService.leave(c)
@@ -39,16 +57,12 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
       throw err
     }
   },
-  async createChannel ({ commit }, { name, userId }: { name: string, userId: number }) {
-    try {
-      commit('LOADING_START')
-      console.log('createChannel:', name, userId)
-      await channelService.create(name, userId)
-      commit('CHANNEL_CREATED', { name })
-    } catch (err) {
-      commit('LOADING_ERROR', err)
-      throw err
-    }
+
+  async create ({ commit }, { name, userId }: { name: string; userId: number;}) {
+    const newChannel = await channelService.starting('temporal_channel').addChannel(name, userId)
+
+    await channelService.leave('temporal_channel')
+    return newChannel
   }
 }
 

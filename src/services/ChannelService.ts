@@ -1,6 +1,5 @@
 import { RawMessage, SerializedMessage } from 'src/contracts'
 import { BootParams, SocketManager } from './SocketManager'
-import { api } from 'src/boot/axios'
 
 // creating instance of this class automatically connects to given socket.io namespace
 // subscribe is called with boot params, so you can use it to dispatch actions for socket events
@@ -19,6 +18,24 @@ class ChannelSocketManager extends SocketManager {
     return this.emitAsync('addMessage', message)
   }
 
+  public addChannel (name: string, userId: number): Promise<SerializedMessage> {
+    console.log('ChannelService.ts addChannel:', name, userId)
+    const body = {
+      name,
+      userId
+    }
+    return this.emitAsync('create', body)
+  }
+
+  public leaveChannel (channel: string, userId: number): Promise<SerializedMessage> {
+    console.log('ChannelService.ts leaveChannel:', channel, userId)
+    const body = {
+      channel,
+      userId
+    }
+    return this.emitAsync('leave', body)
+  }
+
   public loadMessages (): Promise<SerializedMessage[]> {
     return this.emitAsync('loadMessages')
   }
@@ -26,6 +43,11 @@ class ChannelSocketManager extends SocketManager {
   public loadUsersInChannel (): Promise<SerializedMessage[]> {
     console.log('ChannelService.ts loadChannelUsers')
     return this.emitAsync('loadUsersInChannel')
+  }
+
+  public loadChannels (userId:number): Promise<object[]> {
+    console.log('ChannelService.ts loadChannels')
+    return this.emitAsync('loadChannelsForUser', userId)
   }
 
   public loadMoreMessages (channel: string, message: RawMessage): Promise<SerializedMessage[]> {
@@ -39,8 +61,6 @@ class ChannelSocketManager extends SocketManager {
       channel,
       id
     }
-
-    console.log('loading more messages with body:', body)
 
     /* send request */
     return this.emitAsync('loadMoreMessages', body)
@@ -58,12 +78,14 @@ class ChannelService {
     // connect to given channel namespace
     const channel = new ChannelSocketManager(`/channels/${name}`)
     this.channels.set(name, channel)
+    console.log('this.channels v join: ', this.channels)
     return channel
   }
 
   public leave (name: string): boolean {
     const channel = this.channels.get(name)
 
+    console.log('ChannelService.ts leave:', name, channel)
     if (!channel) {
       return false
     }
@@ -77,16 +99,26 @@ class ChannelService {
     return this.channels.get(name)
   }
 
-  async create (name: string, userId: number): Promise<SerializedMessage> {
-    const response = await api.post('create', { name, userId })
-    const data = response.data
+  public socketManager (): ChannelSocketManager {
+    return new ChannelSocketManager('/channels')
+  }
 
-    if (response.status === 200) {
-      /* inform all users that a new channel has been created */
-      return data
-    } else {
-      throw new Error(data)
-    }
+  public starting (name: string): ChannelSocketManager {
+    const channel = new ChannelSocketManager(`/channels/${name}`)
+    this.channels.set(name, channel)
+    return channel
+  }
+
+  /* SEM DOROBIT CREATE  */
+  public addChannel (name: string): ChannelSocketManager {
+    /* new socket manager */
+    const channel = new ChannelSocketManager(`/channels/${name}`)
+    this.channels.set(name, channel)
+    return channel
+  }
+
+  public listChannels (userId: number): string[] {
+    return Array.from(this.channels.keys())
   }
 }
 
