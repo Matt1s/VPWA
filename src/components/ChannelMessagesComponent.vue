@@ -1,13 +1,7 @@
 <template>
     <!-- Load more messages -->
-    <q-btn
-        v-if="isOnTop"
-        class="q-mt-md"
-        color="primary"
-        label="Load more messages"
-        @click="loadMoreMessagesClicked"
-    />
-    <q-scroll-area ref="area" style="width: 100%; height: calc(100vh - 150px)">
+    <q-scroll-area id="chatArea" style="width: 100%; height: calc(100vh - 150px)">
+      <q-scroll-observer @scroll="onScroll" />
       <div style="width: 100%; margin: 0 auto;">
         <MessageSent v-for="message in messages"
           :key="message.id"
@@ -22,7 +16,8 @@
   </template>
 
 <script lang="ts">
-import { QScrollArea } from 'quasar'
+import { scroll } from 'quasar'
+const { setVerticalScrollPosition } = scroll
 import { SerializedMessage } from 'src/contracts'
 import { defineComponent, PropType } from 'vue'
 import { mapActions } from 'vuex'
@@ -41,13 +36,15 @@ export default defineComponent({
   },
   data () {
     return {
-      isOnTop: true
+      loadingMore: false
     }
   },
   watch: {
     messages: {
       handler () {
-        this.$nextTick(() => this.scrollMessages())
+        if (!this.loadingMore) {
+          this.$nextTick(() => this.scrollMessages())
+        }
       },
       deep: true
     }
@@ -59,9 +56,26 @@ export default defineComponent({
   },
   methods: {
     scrollMessages () {
-      const area = this.$refs.area as QScrollArea
-      area && area.setScrollPercentage('vertical', 1.1)
-      this.onTop()
+      // scroll to bottom
+      const chatArea = document.querySelector('#chatArea > .q-scrollarea__container')
+      if (chatArea) {
+        setVerticalScrollPosition(chatArea, chatArea.scrollHeight)
+      }
+    },
+    onScroll (info: any) {
+      const chatArea = document.querySelector('#chatArea > .q-scrollarea__container')
+      const fromTop = info.position.top
+      if (fromTop === 0) {
+        // load more messages
+        this.loadMoreMessagesClicked()
+        // set scroll to 100 to avoid infinite scroll
+        if (chatArea) {
+          setVerticalScrollPosition(chatArea, 100)
+        }
+      // if is on bottom
+      } else if (fromTop === info.size.scrollHeight) {
+        this.loadingMore = false
+      }
     },
     isMine (message: SerializedMessage): string {
       if (message.author.id === this.currentUser) {
@@ -70,10 +84,8 @@ export default defineComponent({
         return 'left'
       }
     },
-    onTop () {
-      console.log('onTop')
-    },
     async loadMoreMessagesClicked () {
+      this.loadingMore = true
       const oldestMessage = this.messages[0]
       console.log('loading older messages than id: ' + oldestMessage.id)
       console.log('load more messages clicked')
