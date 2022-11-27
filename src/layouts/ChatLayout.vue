@@ -260,11 +260,7 @@ export default defineComponent({
           console.log('list command')
           this.toggleRightDrawer()
         } else if (commandName === 'cancel') {
-          console.log('leave command', currentChannel, currentUser?.id)
-          this.leave({
-            channel: currentChannel,
-            userId: currentUser?.id
-          })
+          this.leaveChannel()
         } else if (commandName === 'create') {
           console.log('create command')
           this.createChannelDialog = true
@@ -274,6 +270,17 @@ export default defineComponent({
           message: 'Wrong command',
           color: 'negative',
           position: 'top-right'
+        })
+      }
+    },
+    async leaveChannel () {
+      console.log('leaving channel')
+      const currentUser = this.$store.state.auth.user
+      const currentChannel = this.$store.state.channels.active
+      if (currentUser != null) {
+        await this.leave({
+          channel: currentChannel,
+          userId: currentUser.id
         })
       }
     },

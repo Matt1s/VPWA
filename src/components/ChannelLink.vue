@@ -11,7 +11,7 @@
       <div>
         <!-- ICON BUTTONS -->
         <q-btn v-if="pending" dense flat icon="check" @click="addChannel" />
-        <q-btn v-if="pending" dense flat icon="close" @click="removeChannel" />
+        <q-btn v-if="pending" dense flat icon="close"/>
         <q-icon v-if="!pending" name="public" avatar>
           <small>public</small>
         </q-icon>
@@ -39,10 +39,10 @@
             <q-item-section @click="openRenameDialog">Rename channel</q-item-section>
           </q-item>
           <q-item clickable v-close-popup>
-            <q-item-section class="negative" @click="removeChannel">Leave channel</q-item-section>
+            <q-item-section class="negative" @click=leaveChannel()>Leave channel</q-item-section>
           </q-item>
           <q-item clickable v-close-popup>
-            <q-item-section class="negative text-bold" @click="removeChannel">Destroy channel</q-item-section>
+            <q-item-section class="negative text-bold" @click="$emit('leaveChannel')">Destroy channel</q-item-section>
           </q-item>
         </q-list>
       </q-menu>
@@ -75,6 +75,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
+import { mapActions } from 'vuex'
 
 export default defineComponent({
   name: 'ChannelLink',
@@ -102,6 +103,7 @@ export default defineComponent({
       type: String,
       default: ''
     }
+
   },
   data () {
     return {
@@ -112,16 +114,25 @@ export default defineComponent({
     }
   },
   methods: {
-    removeChannel () {
-      this.visible = false
-    },
     addChannel () {
       this.pending = ''
     },
     openRenameDialog () {
       this.renameDialog = true
       console.log('rename dialog opened')
-    }
+    },
+    async leaveChannel () {
+      console.log('leaving channel')
+      const currentUser = this.$store.state.auth.user
+      const currentChannel = this.title
+      if (currentUser != null && currentChannel != null) {
+        await this.leave({
+          channel: currentChannel,
+          userId: currentUser.id
+        })
+      }
+    },
+    ...mapActions('channels', ['leave'])
   }
 })
 </script>
