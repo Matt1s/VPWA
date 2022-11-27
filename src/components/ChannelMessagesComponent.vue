@@ -17,7 +17,7 @@
 
 <script lang="ts">
 import { scroll } from 'quasar'
-const { setVerticalScrollPosition } = scroll
+const { setVerticalScrollPosition, getScrollHeight } = scroll
 import { SerializedMessage } from 'src/contracts'
 import { defineComponent, PropType } from 'vue'
 import { mapActions } from 'vuex'
@@ -73,7 +73,8 @@ export default defineComponent({
           setVerticalScrollPosition(chatArea, 100)
         }
       // if is on bottom
-      } else if (fromTop === info.size.scrollHeight) {
+      } else if (chatArea && ((fromTop + 1500) <= getScrollHeight(chatArea))) {
+        console.log('bottom')
         this.loadingMore = false
       }
     },
