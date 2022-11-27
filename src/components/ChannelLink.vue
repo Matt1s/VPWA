@@ -20,32 +20,40 @@
   </q-item>
 
   <!-- NORMAL CHANNELS -->
-  <q-item clickable :to="link" v-if="visible && channel_type!='invitation'">
-    <q-item-section v-if="icon" avatar>
-      <q-icon :name="icon" />
-    </q-item-section>
+  <div class="channel" v-if="visible && channel_type!='invitation'">
+    <div class="channel-data-holder">
+      <q-item-section v-if="icon" avatar>
+        <q-icon :name="icon" />
+      </q-item-section>
 
-    <q-item-section class="channel-data">
-      <q-item-label><b class="text-black">{{ title }}</b></q-item-label>
-      <q-icon class="q-ml-md" :name="(channel_type === 'public') ? 'lock' : 'public'" avatar>
-        <small>{{channel_type}}</small>
-      </q-icon>
-    </q-item-section>
+      <q-item-section class="channel-data">
+        <q-item-label><b class="text-black">{{ title }}</b></q-item-label>
+        <q-icon class="q-ml-md" :name="(channel_type === 'public') ? 'lock' : 'public'" avatar>
+          <small>{{channel_type}}</small>
+        </q-icon>
+      </q-item-section>
 
-    <q-menu touch-position context-menu>
-      <q-list dense style="min-width: 100px">
-        <q-item clickable v-close-popup>
-          <q-item-section @click="openRenameDialog">Rename channel</q-item-section>
-        </q-item>
-        <q-item clickable v-close-popup>
-          <q-item-section class="negative" @click="removeChannel">Leave channel</q-item-section>
-        </q-item>
-        <q-item clickable v-close-popup>
-          <q-item-section class="negative text-bold" @click="removeChannel">Destroy channel</q-item-section>
-        </q-item>
-      </q-list>
-    </q-menu>
-  </q-item>
+      <q-menu touch-position context-menu>
+        <q-list dense style="min-width: 100px">
+          <q-item clickable v-close-popup>
+            <q-item-section @click="openRenameDialog">Rename channel</q-item-section>
+          </q-item>
+          <q-item clickable v-close-popup>
+            <q-item-section class="negative" @click="removeChannel">Leave channel</q-item-section>
+          </q-item>
+          <q-item clickable v-close-popup>
+            <q-item-section class="negative text-bold" @click="removeChannel">Destroy channel</q-item-section>
+          </q-item>
+        </q-list>
+      </q-menu>
+      <q-item-section side>
+        <q-icon name="keyboard_arrow_down" />
+      </q-item-section>
+    </div>
+    <q-item-label class="conversation__summary" caption>
+      {{lastMessageOf}}
+    </q-item-label>
+  </div>
 
   <q-dialog v-model="renameDialog" persistent position="top">
     <q-card>
@@ -89,6 +97,10 @@ export default defineComponent({
     channel_type: {
       type: String,
       default: 'public'
+    },
+    lastMessageOf: {
+      type: String,
+      default: ''
     }
   },
   data () {
@@ -121,7 +133,9 @@ export default defineComponent({
   animation: colorloop 5s ease-in-out infinite;
 
 }
-
+.conversation__summary{
+  margin-top: 4px;
+}
 .negative {
   color: $negative;
 }
@@ -129,7 +143,18 @@ export default defineComponent({
 .warning {
   color: $warning;
 }
-
+.channel{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.channel-data-holder{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
 .channel-data {
   display: flex;
   flex-direction: row;

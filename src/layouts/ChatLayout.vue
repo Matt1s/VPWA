@@ -33,31 +33,20 @@
                   @click="createChannelDialog = !createChannelDialog" />
               </q-item-label>
               <q-list>
-                  <q-item
+                <q-item
                     v-for="(channel, index) in channels"
                     :key="index"
                     clickable
-                    v-ripple
                     @click="setActiveChannel(channel)"
                   >
-                    <q-item-section>
-                      <q-item-label lines="1">
-                        {{ channel }}
-                      </q-item-label>
-                      <q-item-label class="conversation__summary" caption>
-                        {{ lastMessageOf(channel)?.content || '' }}
-                      </q-item-label>
-                    </q-item-section>
-
-                    <q-item-section side>
-                      <!--q-item-label caption>
-                        {{ channel }}
-                      </q-item-label-->
-                      <q-icon name="keyboard_arrow_down" />
-                    </q-item-section>
-                  </q-item>
+                  <ChannelLink
+                  v-bind="channel"
+                 :title="channel"
+                  clickable
+                  v-ripple
+                  :lastMessageOf=lastMessageOf(channel)?.content />
+                </q-item>
                 </q-list>
-              <ChannelLink v-for="link in channelList" :key="link.title" v-bind="link" exact />
             </q-list>
           </q-scroll-area>
           <!-- LOGOUT -->
@@ -78,7 +67,6 @@
 
         <!-- RIGHT DRAWER -->
         <q-drawer class="d-details" v-model="rightDrawerOpen" show-if-above :width="300" :breakpoint="800" side="right">
-          <q-scroll-area class="drawer-scroll-area">
           <q-list>
             <q-item-label header>
               Users
@@ -86,7 +74,6 @@
             <!-- DISPLAY USERS -->
             <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" />
           </q-list>
-        </q-scroll-area>
           <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
         </q-drawer>
 
@@ -369,6 +356,7 @@ export default defineComponent({
 }
 .q-drawer--right {
   color: $text;
+  background-color: transparent;
 }
 
 .d-rooms {
