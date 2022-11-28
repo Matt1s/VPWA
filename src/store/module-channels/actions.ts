@@ -10,6 +10,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
       commit('LOADING_START')
       const messages = await channelService.join(channel).loadMessages()
       const users = await channelService.in(channel)?.loadUsersInChannel()
+      console.log('joining channel', channel)
       commit('LOADING_SUCCESS', { channel, messages, users })
     } catch (err) {
       commit('LOADING_ERROR', err)
@@ -25,22 +26,28 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   },
 
   async listChannels ({ commit }, userId: number) {
-    const channels = await channelService.listChannels(userId)
+    const channels = await channelService.listChannels()
     console.log('CHANNELS: ', channels)
     return channels
   },
 
+  async addInvitations ({ commit }, invitations: string[]) {
+    console.log('addInvitation: ', invitations)
+    commit('ADD_INVITATION', invitations)
+  },
+
   async leave ({ getters, commit }, body: {channel: string, userId: number}) {
-    const leaving: string[] = body.channel !== null ? [body.channel] : getters.joinedChannels
+    if (body !== null) {
+      const leaving: string[] = body.channel !== null ? [body.channel] : getters.joinedChannels
 
-    console.log('LEAVING CHANNELS: ', body.channel, body.userId, leaving)
+      console.log('LEAVING CHANNELS: ', body.channel, body.userId, leaving)
+      await channelService.in(body.channel)?.leaveChannel(body.channel, body.userId)
 
-    await channelService.in(body.channel)?.leaveChannel(body.channel, body.userId)
-
-    leaving.forEach((c) => {
-      channelService.leave(c)
-      commit('CLEAR_CHANNEL', c)
-    })
+      leaving.forEach((c) => {
+        channelService.leave(c)
+        commit('CLEAR_CHANNEL', c)
+      })
+    }
   },
   async addMessage ({ commit }, { channel, message }: { channel: string, message: RawMessage }) {
     console.log('add message:', channel, message)
@@ -58,12 +65,32 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     }
   },
 
-  async create ({ commit }, { name, userId }: { name: string; userId: number;}) {
-    const newChannel = await channelService.starting('temporal_channel').addChannel(name, userId)
+  async create ({ commit }, { name, userId, isPrivate }: { name: string; userId: number; isPrivate: boolean }) {
+    const newChannel = await channelService.starting('temporal_channel').addChannel(name, userId, isPrivate)
 
     await channelService.leave('temporal_channel')
     return newChannel
+  },
+
+  async invite ({ commit }, { channelName, username }: { channelName: string; username: string }) {
+    console.log('invite:', channelName, username)
+    await channelService.in(channelName)?.inviteUser(channelName, username)
+  },
+
+  async acceptInvitation ({ commit }, { channelName, userId }: { channelName: string; userId: number }) {
+    console.log('acceptInvitation:', channelName, userId)
+    await channelService.in(channelName)?.acceptInvitation(channelName, userId)
+    const users = await channelService.in(channelName)?.loadUsersInChannel()
+    commit('ACCEPTED_INVITATION', { channel: channelName, users })
+  },
+
+  async rejectInvitation ({ commit }, { channelName, userId }: { channelName: string; userId: number }) {
+    console.log('rejectInvitation:', channelName, userId)
+    await channelService.starting('temporal_channel').rejectInvitation(channelName, userId)
+    await channelService.leave('temporal_channel')
+    commit('REJECTED_INVITATION', channelName)
   }
+
 }
 
 export default actions

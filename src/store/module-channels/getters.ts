@@ -10,11 +10,18 @@ const getters: GetterTree<ChannelsStateInterface, StateInterface> = {
   currentMessages (context) {
     return context.active !== null ? context.messages[context.active] : []
   },
+  invitations (context) {
+    console.log('INVITATIONS: ', context)
+    return context.invitations
+  },
   lastMessageOf (context) {
     return (channel: string) => {
       const messages = context.messages[channel]
       return messages.length > 0 ? messages[messages.length - 1] : null
     }
+  },
+  getState (context) {
+    return context
   }
 }
 

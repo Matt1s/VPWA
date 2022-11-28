@@ -3,7 +3,6 @@ import { MutationTree } from 'vuex'
 import { ChannelsStateInterface } from './state'
 
 const mutation: MutationTree<ChannelsStateInterface> = {
-
   LOADING_START (state) {
     state.loading = true
     state.error = null
@@ -52,7 +51,20 @@ const mutation: MutationTree<ChannelsStateInterface> = {
   CHANNEL_ERROR (state, error) {
     state.loading = false
     state.error = error
+  },
+  ADD_INVITATIONS (state, invitations: string[]) {
+    state.invitations = invitations
+    console.log('ADD_INVITATIONS: ', invitations)
+    /* use default state */
+  },
+  ACCEPTED_INVITATION (state, { channel, users }: { channel: string, users: Array<object> }) {
+    state.users[channel] = users
+    state.invitations = state.invitations.filter((c) => c !== channel)
+  },
+  REJECTED_INVITATION (state, channel: string) {
+    state.invitations = state.invitations.filter((c) => c !== channel)
   }
+
 }
 
 export default mutation

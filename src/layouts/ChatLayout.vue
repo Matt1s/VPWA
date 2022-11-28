@@ -33,6 +33,11 @@
                   @click="createChannelDialog = !createChannelDialog" />
               </q-item-label>
               <q-list>
+                <q-item class="no-padding"
+                    v-for="(channel, index) in invitations"
+                    :key="index">
+                   <InvitationLink :title="channel" />
+                </q-item>
                 <q-item
                     v-for="(channel, index) in channels"
                     :key="index"
@@ -92,6 +97,11 @@
                 <q-input v-model="channelName" label="Channel name" />
               </q-card-section>
 
+              <!-- public or private switch -->
+              <q-card-section class="q-pt-none">
+                <q-toggle v-model="isPrivate" label="Private" />
+              </q-card-section>
+
               <q-card-actions align="center">
                 <q-btn label="Cancel" color="primary" v-close-popup />
                 <q-btn label="Confirm" color="primary" @click="saveNewChannel" v-close-popup />
@@ -134,45 +144,15 @@
 import { defineComponent, ref } from 'vue'
 import RoomUser from '../components/RoomUser.vue'
 import ChannelLink from '../components/ChannelLink.vue'
+import InvitationLink from '../components/InvitationLink.vue'
 import { mapActions, mapGetters, mapMutations } from 'vuex'
-
-const channelList = [
-  {
-    title: 'New channel',
-    channel_type: 'invitation'
-  },
-  {
-    title: 'General',
-    link: '/channel-1',
-    channel_type: 'public'
-  },
-  {
-    title: 'Development',
-    link: '/channel-2',
-    channel_type: 'private'
-  },
-  {
-    title: 'Marketing',
-    link: '/channel-3',
-    channel_type: 'public'
-  },
-  {
-    title: 'Design',
-    link: '/channel-4',
-    channel_type: 'private'
-  },
-  {
-    title: 'School',
-    link: '/channel-5',
-    channel_type: 'public'
-  }
-]
 
 export default defineComponent({
   name: 'ChatLayout',
   components: {
     RoomUser,
-    ChannelLink
+    ChannelLink,
+    InvitationLink
   },
 
   setup () {
@@ -196,7 +176,7 @@ export default defineComponent({
       status: 'online',
       message: '',
       loading: false,
-      channelList,
+      isPrivate: false,
       createChannelDialog: false,
       channelName: ''
     }
@@ -208,6 +188,9 @@ export default defineComponent({
     }),
     activeChannel () {
       return this.$store.state.channels.active
+    },
+    invitations () {
+      return this.$store.state.channels.invitations
     },
     currentUser () {
       const user = this.$store.state.auth.user
@@ -239,7 +222,8 @@ export default defineComponent({
       if (currentUser != null) {
         await this.create({
           name: this.channelName,
-          userId: currentUser.id
+          userId: currentUser.id,
+          isPrivate: this.isPrivate
         })
         await this.$store.dispatch('channels/join', this.channelName, {
           root: true
@@ -249,12 +233,20 @@ export default defineComponent({
       this.createChannelDialog = false
     },
     analyzeCommand (command: string) {
-      const availableCommands = ['list', 'leave', 'cancel', 'create']
+      const availableCommands = ['list', 'leave', 'cancel', 'create', 'invite']
       const commandName = command.split('/')[1]
+      if (commandName.split(' ').length > 2) {
+        console.log('Too many arguments')
+        return
+      } else if (commandName.split(' ')[0] === 'invite') {
+        // get the user to invite
+        const userToInvite = command.split(' ')[1]
+        console.log('user to invite', userToInvite)
+        this.invite({ channelName: this.$store.state.channels.active, username: userToInvite })
+        return
+      }
       console.log('analysing command', commandName)
 
-      const currentUser = this.$store.state.auth.user
-      const currentChannel = this.$store.state.channels.active
       if (availableCommands.includes(commandName)) {
         if (commandName === 'list') {
           console.log('list command')
@@ -302,7 +294,8 @@ export default defineComponent({
     ...mapActions('auth', ['logout']),
     ...mapActions('channels', ['addMessage']),
     ...mapActions('channels', ['create']),
-    ...mapActions('channels', ['leave'])
+    ...mapActions('channels', ['leave']),
+    ...mapActions('channels', ['invite'])
   }
 })
 </script>
@@ -361,6 +354,9 @@ export default defineComponent({
 .logout-text{
   margin: 0
 }
+.no-padding{
+  padding: 0
+}
 .q-drawer--right {
   color: $text;
   background-color: transparent;
@@ -387,7 +383,6 @@ export default defineComponent({
     background-color: red !important;
   }
 }
-
 .btn-change-status {
   margin-top: auto;
   margin-bottom: 1rem;

@@ -4,9 +4,14 @@ import { BootParams, SocketManager } from './SocketManager'
 // creating instance of this class automatically connects to given socket.io namespace
 // subscribe is called with boot params, so you can use it to dispatch actions for socket events
 // you have access to socket.io socket using this.socket
+
+let localStore = null as any
+
 class ChannelSocketManager extends SocketManager {
   public subscribe ({ store }: BootParams): void {
     const channel = this.namespace.split('/').pop() as string
+
+    localStore = store
 
     this.socket.on('message', (message: SerializedMessage) => {
       store.commit('channels/NEW_MESSAGE', { channel, message })
@@ -18,11 +23,12 @@ class ChannelSocketManager extends SocketManager {
     return this.emitAsync('addMessage', message)
   }
 
-  public addChannel (name: string, userId: number): Promise<SerializedMessage> {
+  public addChannel (name: string, userId: number, isPrivate: boolean): Promise<SerializedMessage> {
     console.log('ChannelService.ts addChannel:', name, userId)
     const body = {
       name,
-      userId
+      userId,
+      isPrivate
     }
     return this.emitAsync('create', body)
   }
@@ -40,6 +46,15 @@ class ChannelSocketManager extends SocketManager {
     return this.emitAsync('loadMessages')
   }
 
+  public inviteUser (channel: string, username: string): Promise<SerializedMessage> {
+    console.log('ChannelService.ts inviteUser:', channel, username)
+    const body = {
+      channel,
+      username
+    }
+    return this.emitAsync('inviteUser', body)
+  }
+
   public loadUsersInChannel (): Promise<SerializedMessage[]> {
     console.log('ChannelService.ts loadChannelUsers')
     return this.emitAsync('loadUsersInChannel')
@@ -48,6 +63,30 @@ class ChannelSocketManager extends SocketManager {
   public loadChannels (userId:number): Promise<object[]> {
     console.log('ChannelService.ts loadChannels')
     return this.emitAsync('loadChannelsForUser', userId)
+  }
+
+  public getInvitations (userId: number): Promise<string[]> {
+    console.log('ChannelService.ts getInvitations')
+
+    return this.emitAsync('getInvitations', userId)
+  }
+
+  public acceptInvitation (channel: string, userId: number): Promise<SerializedMessage> {
+    console.log('ChannelService.ts acceptInvitation:', channel, userId)
+    const body = {
+      channel,
+      userId
+    }
+    return this.emitAsync('acceptInvitation', body)
+  }
+
+  public rejectInvitation (channel: string, userId: number): Promise<SerializedMessage> {
+    console.log('ChannelService.ts rejectInvitation:', channel, userId)
+    const body = {
+      channel,
+      userId
+    }
+    return this.emitAsync('rejectInvitation', body)
   }
 
   public loadMoreMessages (channel: string, message: RawMessage): Promise<SerializedMessage[]> {
@@ -99,6 +138,16 @@ class ChannelService {
     return this.channels.get(name)
   }
 
+  public inviteUser (channel: string, username: string): Promise<SerializedMessage> {
+    const channelSocket = this.channels.get(channel)
+    if (!channelSocket) {
+      throw new Error(`User is not joined in channel "${channel}"`)
+    } else {
+      console.log('ChannelService.ts inviteUser:', channel, username)
+      return channelSocket.inviteUser(channel, username)
+    }
+  }
+
   public socketManager (): ChannelSocketManager {
     return new ChannelSocketManager('/channels')
   }
@@ -109,7 +158,6 @@ class ChannelService {
     return channel
   }
 
-  /* SEM DOROBIT CREATE  */
   public addChannel (name: string): ChannelSocketManager {
     /* new socket manager */
     const channel = new ChannelSocketManager(`/channels/${name}`)
@@ -117,8 +165,13 @@ class ChannelService {
     return channel
   }
 
-  public listChannels (userId: number): string[] {
+  public listChannels (): string[] {
     return Array.from(this.channels.keys())
+  }
+
+  public addInvitations (channels : string[]): void {
+    // localStore._mutations.channels.ADD_INVITATIONS(channels)
+    localStore.commit('channels/ADD_INVITATIONS', channels)
   }
 }
 

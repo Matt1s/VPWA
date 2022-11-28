@@ -28,9 +28,9 @@
 
       <q-item-section class="channel-data">
         <q-item-label><b class="text-black">{{ title }}</b></q-item-label>
-        <q-icon class="q-ml-md" :name="(channel_type === 'public') ? 'lock' : 'public'" avatar>
+        <!--q-icon class="q-ml-md" :name="(channel_type === 'public') ? 'lock' : 'public'" avatar>
           <small>{{channel_type}}</small>
-        </q-icon>
+        </q-icon-->
       </q-item-section>
 
       <q-menu touch-position context-menu>

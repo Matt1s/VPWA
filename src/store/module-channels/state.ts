@@ -5,6 +5,7 @@ export interface ChannelsStateInterface {
   error: Error | null,
   messages: { [channel: string]: SerializedMessage[] },
   users: { [channel: string]: Array<any> },
+  invitations: string[],
   channels: string[],
   active: string | null
 }
@@ -15,6 +16,7 @@ function state (): ChannelsStateInterface {
     error: null,
     messages: {},
     users: {},
+    invitations: [],
     channels: [],
     active: null
   }

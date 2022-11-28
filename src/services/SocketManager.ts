@@ -2,6 +2,7 @@ import type { BootCallback } from '@quasar/app-webpack'
 import type { StateInterface } from 'src/store'
 import { Manager, Socket } from 'socket.io-client'
 import { authManager } from '.'
+import ChannelService from './ChannelService'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type BootParams<T extends BootCallback<StateInterface> = BootCallback<StateInterface>> = T extends (params: infer P) => any ? P : never
@@ -139,6 +140,12 @@ export abstract class SocketManager implements SocketManagerContract {
 
       socket.onAny((event, ...args) => {
         console.info(`${this.namespace} [${event}]`, args)
+        if (event === 'invitation:list') {
+          // modify state channels to add invitation
+          console.log('invitation:list', args)
+          /* modify state channels to add invitation */
+          ChannelService.addInvitations(args[0])
+        }
       })
     }
 
