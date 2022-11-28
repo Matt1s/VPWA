@@ -10,6 +10,11 @@ class ChannelSocketManager extends SocketManager {
 
     this.socket.on('message', (message: SerializedMessage) => {
       store.commit('channels/NEW_MESSAGE', { channel, message })
+      store.commit('channels/SET_NOTIFICATION', {
+        userName: message.author.nickname,
+        message: message.content.substring(0, 20),
+        channel: channel
+      })
       console.log('ChannelSocketManager new message', message)
     })
   }
@@ -45,7 +50,7 @@ class ChannelSocketManager extends SocketManager {
     return this.emitAsync('loadUsersInChannel')
   }
 
-  public loadChannels (userId:number): Promise<object[]> {
+  public loadChannels (userId: number): Promise<object[]> {
     console.log('ChannelService.ts loadChannels')
     return this.emitAsync('loadChannelsForUser', userId)
   }
@@ -64,6 +69,15 @@ class ChannelSocketManager extends SocketManager {
 
     /* send request */
     return this.emitAsync('loadMoreMessages', body)
+  }
+
+  public changeStatus (owner: number, status: string) {
+    console.log(owner)
+    return this.emitAsync('changeStatus', owner, status)
+  }
+
+  public modifySettings (owner: number, status: string) {
+    return this.emitAsync('modifySettings', owner, status)
   }
 }
 

@@ -1,140 +1,137 @@
 <template>
-    <div class="WAL position-relative" :style="{ height: $q.screen.height + 'px' }">
-      <q-layout view="lHr LpR lFr" class="WAL__layout shadow-3" container>
-        <q-header elevated>
-          <q-toolbar class="top-toolbar">
-            <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
+  <div class="WAL position-relative" :style="{ height: $q.screen.height + 'px' }">
+    <q-layout view="lHr LpR lFr" class="WAL__layout shadow-3" container>
+      <q-header elevated>
+        <q-toolbar class="top-toolbar">
+          <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
 
-              <small class="toolbar-text">{{activeChannel ? "#"+activeChannel : 'no channel selected'}}</small>
+          <small class="toolbar-text">{{ activeChannel ? "#" + activeChannel : 'no channel selected' }}</small>
 
-            <!--div>Pakán & Taraba</div-->
+          <!--div>Pakán & Taraba</div-->
 
-            <q-btn flat dense round icon="info" aria-label="info" @click="toggleRightDrawer" />
-          </q-toolbar>
-        </q-header>
+          <q-btn flat dense round icon="info" aria-label="info" @click="toggleRightDrawer" />
+        </q-toolbar>
+      </q-header>
 
-        <!-- LEFT DRAWER -->
-        <q-drawer v-model="leftDrawerOpen" show-if-above :width="300" :breakpoint="800">
-          <q-btn round flat icon="more_vert">
-            <q-menu auto-close :offset="[110, 8]">
-              <q-list style="min-width: 150px">
-                <q-item clickable @click="logout">
-                  <q-item-section>Logout</q-item-section>
-                </q-item>
-              </q-list>
-            </q-menu>
-          </q-btn>
-          <q-scroll-area class="drawer-scroll-area">
-            <q-list>
-              <q-item-label header class="flex justify-between align-center">
-                <p class="q-ma-none text-black flex justify-center items-center">Rooms</p>
-                <!-- CREATE ICON -->
-                <q-btn style="background-color: black" dense flat icon="add"
-                  @click="createChannelDialog = !createChannelDialog" />
-              </q-item-label>
-              <q-list>
-                <q-item
-                    v-for="(channel, index) in channels"
-                    :key="index"
-                    clickable
-                    @click="setActiveChannel(channel)"
-                  >
-                  <ChannelLink
-                  v-bind="channel"
-                 :title="channel"
-                  clickable
-                  v-ripple
-                  :lastMessageOf=lastMessageOf(channel)?.content />
-                </q-item>
-                </q-list>
+      <!-- LEFT DRAWER -->
+      <q-drawer v-model="leftDrawerOpen" show-if-above :width="300" :breakpoint="800">
+        <q-btn round flat icon="more_vert">
+          <q-menu auto-close :offset="[110, 8]">
+            <q-list style="min-width: 150px">
+              <q-item clickable @click="logout">
+                <q-item-section>Logout</q-item-section>
+              </q-item>
             </q-list>
-          </q-scroll-area>
-          <!-- LOGOUT -->
-          <q-btn class="absolute-bottom logout-button" outlined flat icon="warning">
-            <q-item class="logout-text" clickable @click="logout">
-              <q-item-section class="text-bold text-white">Logout</q-item-section>
-            </q-item>
-          </q-btn>
-          <q-img class="absolute-top" src="https://cdn.quasar.dev/img/material.png" style="height: 150px">
-            <div class="absolute-bottom bg-transparent">
-              <q-avatar size="56px" class="q-mb-sm">
-                <img src="https://cdn.quasar.dev/img/boy-avatar.png">
-              </q-avatar>
-              <div class="text-weight-bold">{{ currentUser }}</div>
-            </div>
-          </q-img>
-        </q-drawer>
-
-        <!-- RIGHT DRAWER -->
-        <q-drawer class="d-details" v-model="rightDrawerOpen" show-if-above :width="300" :breakpoint="800" side="right">
+          </q-menu>
+        </q-btn>
+        <q-scroll-area class="drawer-scroll-area">
           <q-list>
-            <q-item-label header>
-              Users
+            <q-item-label header class="flex justify-between align-center">
+              <p class="q-ma-none text-black flex justify-center items-center">Rooms</p>
+              <!-- CREATE ICON -->
+              <q-btn style="background-color: black" dense flat icon="add"
+                @click="createChannelDialog = !createChannelDialog" />
             </q-item-label>
-            <!-- DISPLAY USERS -->
-            <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" />
+            <q-list>
+              <q-item v-for="(channel, index) in channels" :key="index" clickable @click="setActiveChannel(channel)">
+                <ChannelLink v-bind="channel" :title="channel" clickable v-ripple
+                  :lastMessageOf=lastMessageOf(channel)?.content />
+              </q-item>
+            </q-list>
           </q-list>
-          <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
-        </q-drawer>
+        </q-scroll-area>
+        <!-- LOGOUT -->
+        <q-btn class="absolute-bottom logout-button" outlined flat icon="warning">
+          <q-item class="logout-text" clickable @click="logout">
+            <q-item-section class="text-bold text-white">Logout</q-item-section>
+          </q-item>
+        </q-btn>
+        <q-img class="absolute-top" src="https://cdn.quasar.dev/img/material.png" style="height: 150px">
+          <div class="absolute-bottom bg-transparent">
+            <q-avatar size="56px" class="q-mb-sm">
+              <img src="https://cdn.quasar.dev/img/boy-avatar.png">
+            </q-avatar>
+            <div class="text-weight-bold">{{ currentUser }}</div>
+          </div>
+        </q-img>
+      </q-drawer>
 
-        <q-page-container class="bg-grey-2">
-          <router-view/>
-        </q-page-container>
+      <!-- RIGHT DRAWER -->
+      <q-drawer class="d-details" v-model="rightDrawerOpen" show-if-above :width="300" :breakpoint="800" side="right">
+        <q-list>
+          <q-item-label header>
+            Users
+          </q-item-label>
+          <!-- DISPLAY USERS -->
+          <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" />
+        </q-list>
+        <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
+      </q-drawer>
 
-          <!-- CREATE CHANNEL DIALOG -->
-          <q-dialog v-model="createChannelDialog" position="top">
-            <q-card>
-              <q-card-section>
-                <div class="text-h6">Create channel</div>
-              </q-card-section>
+      <q-page-container class="bg-grey-2">
+        <router-view />
+      </q-page-container>
 
-              <q-card-section class="q-pt-none">
-                <q-input v-model="channelName" label="Channel name" />
-              </q-card-section>
+      <!-- CREATE CHANNEL DIALOG -->
+      <q-dialog v-model="createChannelDialog" position="top">
+        <q-card>
+          <q-card-section>
+            <div class="text-h6">Create channel</div>
+          </q-card-section>
 
-              <q-card-actions align="center">
-                <q-btn label="Cancel" color="primary" v-close-popup />
-                <q-btn label="Confirm" color="primary" @click="saveNewChannel" v-close-popup />
-              </q-card-actions>
-            </q-card>
-          </q-dialog>
+          <q-card-section class="q-pt-none">
+            <q-input v-model="channelName" label="Channel name" />
+          </q-card-section>
 
-            <!-- STATUS DIALOG -->
-          <q-dialog v-model="changeStatus" position="bottom">
-            <q-card>
-              <q-card-section>
-                <div class="text-h6">Alert</div>
-              </q-card-section>
+          <q-card-actions align="center">
+            <q-btn label="Cancel" color="primary" v-close-popup />
+            <q-btn label="Confirm" color="primary" @click="saveNewChannel" v-close-popup />
+          </q-card-actions>
+        </q-card>
+      </q-dialog>
 
-              <q-card-section class="q-pt-none list-radio-btn">
-                <!-- RADIO BUTTONS -->
-                <q-radio v-model="status" val="online" label="Online" />
-                <q-radio v-model="status" val="dnd" label="Do not disturb" />
-                <q-radio v-model="status" val="offline" label="Offline" />
-              </q-card-section>
+      <!-- STATUS DIALOG -->
+      <q-dialog v-model="changeStatus" position="bottom">
+        <q-card>
+          <q-card-section>
+            <div class="text-h6">Alert</div>
+          </q-card-section>
 
-              <q-card-actions align="center">
-                <q-btn label="Cancel" color="primary" v-close-popup />
-                <q-btn label="Confirm" color="primary" v-close-popup />
-              </q-card-actions>
-            </q-card>
-          </q-dialog>
+          <q-card-section class="q-pt-none list-radio-btn">
+            <!-- RADIO BUTTONS -->
+            <q-radio v-model="mentions" val="mentions" label="Only mention notifications"
+              @click="mentionUserSettings(true)" v-close-popup />
+          </q-card-section>
 
-        <q-footer>
-          <q-toolbar class="text-black row">
-            <q-input v-model="message" :disable="loading" @keydown.enter.prevent="send" rounded outlined dense class="WAL__field col-grow q-mr-sm" bg-color="white" placeholder="Type a message" />
-            <q-btn :disable="loading" @click="send" round flat icon="send" />
-          </q-toolbar>
-        </q-footer>
-      </q-layout>
-    </div>
-  </template>
+          <q-card-section class="q-pt-none list-radio-btn">
+            <!-- RADIO BUTTONS -->
+            <q-radio v-model="status" val="online" label="Online" @click="changeUserStatus('online')" v-close-popup />
+            <q-radio v-model="status" val="dnd" label="Do not disturb" @click="changeUserStatus('dnd')" v-close-popup />
+            <q-radio v-model="status" val="offline" label="Offline" @click="changeUserStatus('offline')"
+              v-close-popup />
+          </q-card-section>
+
+        </q-card>
+      </q-dialog>
+
+      <q-footer>
+        <q-toolbar class="text-black row">
+          <q-input v-model="message" :disable="loading" @keydown.enter.prevent="send" rounded outlined dense
+            class="WAL__field col-grow q-mr-sm" bg-color="white" placeholder="Type a message" />
+          <q-btn :disable="loading" @click="send" round flat icon="send" />
+        </q-toolbar>
+      </q-footer>
+    </q-layout>
+  </div>
+</template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
+import { defineComponent, ref, watch } from 'vue'
 import RoomUser from '../components/RoomUser.vue'
 import ChannelLink from '../components/ChannelLink.vue'
 import { mapActions, mapGetters, mapMutations } from 'vuex'
+import { useQuasar } from 'quasar'
+import { stringLiteral } from '@babel/types'
 
 const channelList = [
   {
@@ -198,7 +195,8 @@ export default defineComponent({
       loading: false,
       channelList,
       createChannelDialog: false,
-      channelName: ''
+      channelName: '',
+      mentions: ref(true)
     }
   },
   computed: {
@@ -232,6 +230,27 @@ export default defineComponent({
     }
   },
   methods: {
+    async changeUserStatus (status: string) {
+      const currentUser = this.$store.state.auth.user
+      const owner = currentUser?.id
+      await this.modifySettings({
+        owner: owner,
+        status: status
+      })
+    },
+
+    async mentionUserSettings (mentions: boolean) {
+      console.log('hallo')
+      const currentUser = this.$store.state.auth.user
+      if (currentUser != null) {
+        const data = {
+          currentUser,
+          mentions
+        }
+        // await this.$store.dispatch('channels/mentionSettings', data)
+      }
+    },
+
     async saveNewChannel () {
       console.log('creating new channel:', this.channelName)
 
@@ -295,7 +314,9 @@ export default defineComponent({
     ...mapActions('auth', ['logout']),
     ...mapActions('channels', ['addMessage']),
     ...mapActions('channels', ['create']),
-    ...mapActions('channels', ['leave'])
+    ...mapActions('channels', ['leave']),
+    ...mapActions('channels', ['modifySettings'])
+
   }
 })
 </script>
@@ -339,7 +360,7 @@ export default defineComponent({
 
 <style lang="scss">
 .drawer-scroll-area {
-  height: calc(100% - 150px)!important;
+  height: calc(100% - 150px) !important;
   margin-top: 100px;
   background-color: $text;
   box-shadow: 2px 0 5px 0 rgba(0, 0, 0, 0.26);
@@ -348,12 +369,15 @@ export default defineComponent({
 .q-layout {
   background-color: $primary;
 }
-.logout-button{
+
+.logout-button {
   background-color: $negative;
 }
-.logout-text{
+
+.logout-text {
   margin: 0
 }
+
 .q-drawer--right {
   color: $text;
   background-color: transparent;
@@ -385,14 +409,17 @@ export default defineComponent({
   margin-top: auto;
   margin-bottom: 1rem;
 }
-.q-footer{
+
+.q-footer {
   background-color: $secondary;
 }
-.toolbar-text{
+
+.toolbar-text {
   color: white;
   font-size: 1em
 }
-.top-toolbar{
+
+.top-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;

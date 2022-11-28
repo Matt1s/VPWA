@@ -19,7 +19,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
 
   async joinAll ({ commit, dispatch }, userId: number) {
     const channels = await channelService.socketManager().loadChannels(userId)
-    channels.forEach((channel:any) => {
+    channels.forEach((channel: any) => {
       dispatch('join', channel.name)
     })
   },
@@ -30,7 +30,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     return channels
   },
 
-  async leave ({ getters, commit }, body: {channel: string, userId: number}) {
+  async leave ({ getters, commit }, body: { channel: string, userId: number }) {
     const leaving: string[] = body.channel !== null ? [body.channel] : getters.joinedChannels
 
     console.log('LEAVING CHANNELS: ', body.channel, body.userId, leaving)
@@ -58,12 +58,15 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     }
   },
 
-  async create ({ commit }, { name, userId }: { name: string; userId: number;}) {
+  async create ({ commit }, { name, userId }: { name: string; userId: number; }) {
     const newChannel = await channelService.starting('temporal_channel').addChannel(name, userId)
 
     await channelService.leave('temporal_channel')
     return newChannel
+  },
+
+  async modifySettings ({ commit }, { owner, status }: { owner: number, status: string }) {
+    const user = await channelService.modifySettings(owner, status)
   }
 }
-
 export default actions

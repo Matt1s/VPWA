@@ -7,6 +7,7 @@ export interface ChannelsStateInterface {
   users: { [channel: string]: Array<any> },
   channels: string[],
   active: string | null
+  notification: { userName: string; message: string; channel: string };
 }
 
 function state (): ChannelsStateInterface {
@@ -16,7 +17,8 @@ function state (): ChannelsStateInterface {
     messages: {},
     users: {},
     channels: [],
-    active: null
+    active: null,
+    notification: { userName: '', message: '', channel: '' }
   }
 }
 

@@ -52,6 +52,12 @@ const mutation: MutationTree<ChannelsStateInterface> = {
   CHANNEL_ERROR (state, error) {
     state.loading = false
     state.error = error
+  },
+  SET_NOTIFICATION (state, { userName, message, channel }: { userName: string; message: string; channel: string }
+  ) {
+    state.notification.userName = userName
+    state.notification.message = message
+    state.notification.channel = channel
   }
 }
 
