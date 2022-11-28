@@ -1,18 +1,18 @@
 <template>
-    <q-item v-if="visible" clickable class="room-user">
-        <q-item-label>{{ name }}</q-item-label>
-        <!-- STATUS -->
-        <div class="status" :class=status></div>
-        <q-menu touch-position context-menu anchor="top end" self="top start">
-            <q-item clickable v-close-popup>
-                <q-item-section class="warning" @click="removeUser">Kick user</q-item-section>
-            </q-item>
-            <q-separator />
-            <q-item clickable v-close-popup>
-                <q-item-section class="negative" @click="removeUser">Ban user</q-item-section>
-            </q-item>
-        </q-menu>
-    </q-item>
+  <q-item v-if="visible" clickable class="room-user">
+    <q-item-label>{{ name }}</q-item-label>
+    <!-- STATUS -->
+    <div class="status" :class=status @v-model="status">{{ status }}</div>
+    <q-menu touch-position context-menu anchor="top end" self="top start">
+      <q-item clickable v-close-popup>
+        <q-item-section class="warning" @click="removeUser">Kick user</q-item-section>
+      </q-item>
+      <q-separator />
+      <q-item clickable v-close-popup>
+        <q-item-section class="negative" @click="removeUser">Ban user</q-item-section>
+      </q-item>
+    </q-menu>
+  </q-item>
 </template>
 
 <script lang="ts">
@@ -46,28 +46,28 @@ export default defineComponent({
 
 <style scoped>
 .room-user {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }
 
 .status {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    margin-left: auto
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  margin-left: auto
 }
 
 .online {
-    background-color: #4BB543;
+  background-color: #4BB543;
 }
 
 .dnd {
-    background-color: #FF0000;
+  background-color: #FF0000;
 }
 
 .offline {
-    background-color: grey;
+  background-color: grey;
 }
 </style>

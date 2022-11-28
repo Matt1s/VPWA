@@ -20,7 +20,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
 
   async joinAll ({ commit, dispatch }, userId: number) {
     const channels = await channelService.socketManager().loadChannels(userId)
-    channels.forEach((channel:any) => {
+    channels.forEach((channel: any) => {
       dispatch('join', channel.name)
     })
   },
@@ -89,8 +89,11 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     await channelService.starting('temporal_channel').rejectInvitation(channelName, userId)
     await channelService.leave('temporal_channel')
     commit('REJECTED_INVITATION', channelName)
+  },
+
+  async modifySettings ({ commit }, { owner, status }: { owner: number, status: string }) {
+    const user = await channelService.modifySettings(owner, status)
   }
 
 }
-
 export default actions

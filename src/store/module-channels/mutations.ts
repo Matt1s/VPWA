@@ -63,6 +63,12 @@ const mutation: MutationTree<ChannelsStateInterface> = {
   },
   REJECTED_INVITATION (state, channel: string) {
     state.invitations = state.invitations.filter((c) => c !== channel)
+  },
+  SET_NOTIFICATION (state, { userName, message, channel }: { userName: string; message: string; channel: string }
+  ) {
+    state.notification.userName = userName
+    state.notification.message = message
+    state.notification.channel = channel
   }
 
 }

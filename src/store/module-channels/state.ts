@@ -8,6 +8,7 @@ export interface ChannelsStateInterface {
   invitations: string[],
   channels: string[],
   active: string | null
+  notification: { userName: string; message: string; channel: string };
 }
 
 function state (): ChannelsStateInterface {
@@ -18,7 +19,8 @@ function state (): ChannelsStateInterface {
     users: {},
     invitations: [],
     channels: [],
-    active: null
+    active: null,
+    notification: { userName: '', message: '', channel: '' }
   }
 }
 
