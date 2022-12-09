@@ -38,6 +38,8 @@ export default defineComponent({
                   body: this.notification.message.substring(0, 20)
                 }
               )
+            }).catch(err => {
+              console.log(err)
             })
           }
         }
