@@ -315,7 +315,8 @@ export default defineComponent({
     ...mapActions('channels', ['addMessage']),
     ...mapActions('channels', ['create']),
     ...mapActions('channels', ['leave']),
-    ...mapActions('channels', ['modifySettings'])
+    ...mapActions('users', ['modifySettings']),
+    ...mapActions('users', ['modifyMention'])
 
   }
 })

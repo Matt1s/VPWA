@@ -66,7 +66,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   },
 
   async modifySettings ({ commit }, { owner, status }: { owner: number, status: string }) {
-    const user = await channelService.modifySettings(owner, status)
+    const user = await channelService.starting('starting_channel').modifySettings(owner, status)
   }
 }
 export default actions
