@@ -99,8 +99,10 @@
 
           <q-card-section class="q-pt-none list-radio-btn">
             <!-- RADIO BUTTONS -->
-            <q-radio v-model="mentions" val="mentions" label="Only mention notifications"
-              @click="mentionUserSettings(true)" v-close-popup />
+            <q-radio v-model="mentions" val="enabled" label="Mention enabled"
+              @click="changeMentionSettings('enabled')" />
+            <q-radio v-model="mentions" val="disabled" label="Mentions disabled"
+              @click="changeMentionSettings('disabled')" />
           </q-card-section>
 
           <q-card-section class="q-pt-none list-radio-btn">
@@ -196,7 +198,7 @@ export default defineComponent({
       channelList,
       createChannelDialog: false,
       channelName: '',
-      mentions: ref(true)
+      mentions: 'enabled'
     }
   },
   computed: {
@@ -233,21 +235,23 @@ export default defineComponent({
     async changeUserStatus (status: string) {
       const currentUser = this.$store.state.auth.user
       const owner = currentUser?.id
-      await this.modifySettings({
-        owner: owner,
-        status: status
-      })
+      if (currentUser != null) {
+        const data = {
+          owner,
+          status
+        }
+        await this.$store.dispatch('users/changeStatus', data)
+      }
     },
 
-    async mentionUserSettings (mentions: boolean) {
-      console.log('hallo')
+    async changeMentionSettings (mentions: string) {
       const currentUser = this.$store.state.auth.user
       if (currentUser != null) {
         const data = {
           currentUser,
           mentions
         }
-        // await this.$store.dispatch('channels/mentionSettings', data)
+        await this.$store.dispatch('users/mentionSettings', data)
       }
     },
 
