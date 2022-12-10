@@ -44,7 +44,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     }
   },
   async addMessage ({ commit }, { channel, message }: { channel: string, message: RawMessage }) {
-    console.log('add message:', channel, message)
+    console.log('add messaeeege:', channel, message)
     const newMessage = await channelService.in(channel)?.addMessage(message)
     commit('NEW_MESSAGE', { channel, message: newMessage })
   },
@@ -66,8 +66,15 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     return newChannel
   },
 
-  async modifySettings ({ commit }, { owner, status }: { owner: number, status: string }) {
-    const user = await channelService.starting('starting_channel').modifySettings(owner, status)
+  async changeStatus ({ commit }, { owner, status }: { owner: number, status: string }) {
+    console.info('status: ', status)
+    const user = await channelService.starting('temporal_channel').changeStatus(owner, status)
+    await channelService.leave('temporal_channel')
+  },
+
+  async changeMentionSettings ({ commit }, { owner, mentions }: { owner: number, mentions: string }) {
+    const user = await channelService.starting('temporal_channel').changeMentionSettings(owner, mentions)
+    await channelService.leave('temporal_channel')
   }
 }
 export default actions

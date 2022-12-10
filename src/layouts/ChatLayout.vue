@@ -65,7 +65,7 @@
           <!-- DISPLAY USERS -->
           <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" />
         </q-list>
-        <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
+        <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="alertStatus = true" />
       </q-drawer>
 
       <q-page-container class="bg-grey-2">
@@ -91,7 +91,7 @@
       </q-dialog>
 
       <!-- STATUS DIALOG -->
-      <q-dialog v-model="changeStatus" position="bottom">
+      <q-dialog v-model="alertStatus" position="bottom">
         <q-card>
           <q-card-section>
             <div class="text-h6">Alert</div>
@@ -104,15 +104,15 @@
             <q-radio v-model="mentions" val="disabled" label="Mentions disabled"
               @click="changeMentionSettings('disabled')" />
           </q-card-section>
+        </q-card>
 
+        <q-card>
           <q-card-section class="q-pt-none list-radio-btn">
             <!-- RADIO BUTTONS -->
-            <q-radio v-model="status" val="online" label="Online" @click="changeUserStatus('online')" v-close-popup />
+            <q-radio v-model="status" val="online" label="Online" @click="changeStatus('online')" v-close-popup />
             <q-radio v-model="status" val="dnd" label="Do not disturb" @click="changeUserStatus('dnd')" v-close-popup />
-            <q-radio v-model="status" val="offline" label="Offline" @click="changeUserStatus('offline')"
-              v-close-popup />
+            <q-radio v-model="status" val="offline" label="" @click="changeUserStatus('dnd')" v-close-popup />
           </q-card-section>
-
         </q-card>
       </q-dialog>
 
@@ -191,7 +191,7 @@ export default defineComponent({
 
   data () {
     return {
-      changeStatus: false,
+      alertStatus: false,
       status: 'online',
       message: '',
       loading: false,
@@ -235,23 +235,19 @@ export default defineComponent({
     async changeUserStatus (status: string) {
       const currentUser = this.$store.state.auth.user
       const owner = currentUser?.id
-      if (currentUser != null) {
-        const data = {
-          owner,
-          status
-        }
-        await this.$store.dispatch('users/changeStatus', data)
+      const data = {
+        owner,
+        status
       }
     },
 
-    async changeMentionSettings (mentions: string) {
+    async changeMentionsSettings (mentions: string) {
       const currentUser = this.$store.state.auth.user
       if (currentUser != null) {
         const data = {
           currentUser,
           mentions
         }
-        await this.$store.dispatch('users/modifyMenstionSettings', data)
       }
     },
 
@@ -318,7 +314,9 @@ export default defineComponent({
     ...mapActions('auth', ['logout']),
     ...mapActions('channels', ['addMessage']),
     ...mapActions('channels', ['create']),
-    ...mapActions('channels', ['leave'])
+    ...mapActions('channels', ['leave']),
+    ...mapActions('channels', ['changeStatus']),
+    ...mapActions('channels', ['changeMentionSettings'])
   }
 })
 </script>

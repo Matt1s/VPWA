@@ -76,8 +76,8 @@ class ChannelSocketManager extends SocketManager {
     return this.emitAsync('changeStatus', owner, status)
   }
 
-  public modifySettings (owner: number, status: string) {
-    return this.emitAsync('modifySettings', owner, status)
+  public changeMentionSettings (owner: number, mentions: string) {
+    return this.emitAsync('changeMentionSettings', owner, mentions)
   }
 }
 
