@@ -31,16 +31,17 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   },
 
   async leave ({ getters, commit }, body: { channel: string, userId: number }) {
-    const leaving: string[] = body.channel !== null ? [body.channel] : getters.joinedChannels
+    if (body !== null) {
+      const leaving: string[] = body.channel !== null ? [body.channel] : getters.joinedChannels
 
-    console.log('LEAVING CHANNELS: ', body.channel, body.userId, leaving)
+      console.log('LEAVING CHANNELS: ', body.channel, body.userId, leaving)
+      await channelService.in(body.channel)?.leaveChannel(body.channel, body.userId)
 
-    await channelService.in(body.channel)?.leaveChannel(body.channel, body.userId)
-
-    leaving.forEach((c) => {
-      channelService.leave(c)
-      commit('CLEAR_CHANNEL', c)
-    })
+      leaving.forEach((c) => {
+        channelService.leave(c)
+        commit('CLEAR_CHANNEL', c)
+      })
+    }
   },
   async addMessage ({ commit }, { channel, message }: { channel: string, message: RawMessage }) {
     console.log('add message:', channel, message)

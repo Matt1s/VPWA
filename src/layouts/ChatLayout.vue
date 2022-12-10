@@ -251,7 +251,7 @@ export default defineComponent({
           currentUser,
           mentions
         }
-        await this.$store.dispatch('users/mentionSettings', data)
+        await this.$store.dispatch('users/modifyMenstionSettings', data)
       }
     },
 
@@ -318,10 +318,7 @@ export default defineComponent({
     ...mapActions('auth', ['logout']),
     ...mapActions('channels', ['addMessage']),
     ...mapActions('channels', ['create']),
-    ...mapActions('channels', ['leave']),
-    ...mapActions('users', ['modifySettings']),
-    ...mapActions('users', ['modifyMention'])
-
+    ...mapActions('channels', ['leave'])
   }
 })
 </script>

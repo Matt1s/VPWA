@@ -58,6 +58,8 @@ const actions: ActionTree<AuthStateInterface, StateInterface> = {
 
       // remove user from local storage
       localStorage.removeItem('user')
+      // redirect to login page
+      window.location.href = '/auth/login'
     } catch (err) {
       commit('AUTH_ERROR', err)
       throw err
