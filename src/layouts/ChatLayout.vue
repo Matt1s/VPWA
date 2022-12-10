@@ -100,18 +100,17 @@
           <q-card-section class="q-pt-none list-radio-btn">
             <!-- RADIO BUTTONS -->
             <q-radio v-model="mentions" val="enabled" label="Mention enabled"
-              @click="changeMentionSettings('enabled')" />
+              @click="changeMentionsSettings('enabled')" />
             <q-radio v-model="mentions" val="disabled" label="Mentions disabled"
-              @click="changeMentionSettings('disabled')" />
+              @click="changeMentionsSettings('disabled')" />
           </q-card-section>
-        </q-card>
 
-        <q-card>
           <q-card-section class="q-pt-none list-radio-btn">
             <!-- RADIO BUTTONS -->
-            <q-radio v-model="status" val="online" label="Online" @click="changeStatus('online')" v-close-popup />
+            <q-radio v-model="status" val="online" label="Online" @click="changeUserStatus('online')" v-close-popup />
             <q-radio v-model="status" val="dnd" label="Do not disturb" @click="changeUserStatus('dnd')" v-close-popup />
-            <q-radio v-model="status" val="offline" label="" @click="changeUserStatus('dnd')" v-close-popup />
+            <q-radio v-model="status" val="offline" label="Offline" @click="changeUserStatus('offline')"
+              v-close-popup />
           </q-card-section>
         </q-card>
       </q-dialog>
@@ -235,20 +234,15 @@ export default defineComponent({
     async changeUserStatus (status: string) {
       const currentUser = this.$store.state.auth.user
       const owner = currentUser?.id
-      const data = {
-        owner,
-        status
-      }
+
+      this.changeStatus({ owner, status })
     },
 
     async changeMentionsSettings (mentions: string) {
       const currentUser = this.$store.state.auth.user
-      if (currentUser != null) {
-        const data = {
-          currentUser,
-          mentions
-        }
-      }
+      const owner = currentUser?.id
+
+      this.changeMentionSettings({ owner, mentions })
     },
 
     async saveNewChannel () {

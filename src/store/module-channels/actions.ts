@@ -67,7 +67,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   },
 
   async changeStatus ({ commit }, { owner, status }: { owner: number, status: string }) {
-    console.info('status: ', status)
+    console.info('owner: ', owner)
     const user = await channelService.starting('temporal_channel').changeStatus(owner, status)
     await channelService.leave('temporal_channel')
   },
