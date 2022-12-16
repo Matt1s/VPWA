@@ -146,7 +146,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watch } from 'vue'
+import { defineComponent, ref } from 'vue'
 import RoomUser from '../components/RoomUser.vue'
 import ChannelLink from '../components/ChannelLink.vue'
 import InvitationLink from '../components/InvitationLink.vue'
@@ -319,7 +319,8 @@ export default defineComponent({
     ...mapActions('channels', ['leave']),
     ...mapActions('channels', ['invite']),
     ...mapActions('channels', ['changeStatus']),
-    ...mapActions('channels', ['changeMentionSettings'])
+    ...mapActions('channels', ['changeMentionSettings']),
+    ...mapActions('channels', ['modifySettings'])
   }
 })
 </script>

@@ -18,7 +18,7 @@ class ChannelSocketManager extends SocketManager {
       store.commit('channels/SET_NOTIFICATION', {
         userName: message.author.nickname,
         message: message.content.substring(0, 20),
-        channel: channel
+        channel
       })
       console.log('ChannelSocketManager new message', message)
     })
@@ -121,6 +121,14 @@ class ChannelSocketManager extends SocketManager {
 }
 
 class ChannelService {
+  modifySettings (owner: number, status: string) {
+    console.log('ChannelService.ts modifySettings:', owner, status)
+    const channel = this.channels.get('general')
+    if (channel) {
+      channel.changeStatus(owner, status)
+    }
+  }
+
   private channels: Map<string, ChannelSocketManager> = new Map()
 
   public join (name: string): ChannelSocketManager {

@@ -2,7 +2,7 @@ import { ActionTree } from 'vuex'
 import { StateInterface } from '../index'
 import { ChannelsStateInterface } from './state'
 import { channelService } from 'src/services'
-import { RawMessage, SerializedMessage } from 'src/contracts'
+import { RawMessage } from 'src/contracts'
 
 const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   async join ({ commit }, channel: string) {
@@ -50,11 +50,6 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
         commit('CLEAR_CHANNEL', c)
       })
     }
-      leaving.forEach((c) => {
-        channelService.leave(c)
-        commit('CLEAR_CHANNEL', c)
-      })
-    }
   },
   async addMessage ({ commit }, { channel, message }: { channel: string, message: RawMessage }) {
     console.log('add messaeeege:', channel, message)
@@ -97,26 +92,6 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     await channelService.leave('temporal_channel')
     commit('REJECTED_INVITATION', channelName)
   },
-
-  async invite ({ commit }, { channelName, username }: { channelName: string; username: string }) {
-    console.log('invite:', channelName, username)
-    await channelService.in(channelName)?.inviteUser(channelName, username)
-  },
-
-  async acceptInvitation ({ commit }, { channelName, userId }: { channelName: string; userId: number }) {
-    console.log('acceptInvitation:', channelName, userId)
-    await channelService.in(channelName)?.acceptInvitation(channelName, userId)
-    const users = await channelService.in(channelName)?.loadUsersInChannel()
-    commit('ACCEPTED_INVITATION', { channel: channelName, users })
-  },
-
-  async rejectInvitation ({ commit }, { channelName, userId }: { channelName: string; userId: number }) {
-    console.log('rejectInvitation:', channelName, userId)
-    await channelService.starting('temporal_channel').rejectInvitation(channelName, userId)
-    await channelService.leave('temporal_channel')
-    commit('REJECTED_INVITATION', channelName)
-  },
-
   async changeStatus ({ commit }, { owner, status }: { owner: number, status: string }) {
     console.info('owner: ', owner)
     const user = await channelService.starting('temporal_channel').changeStatus(owner, status)
@@ -126,7 +101,8 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   async changeMentionSettings ({ commit }, { owner, mentions }: { owner: number, mentions: string }) {
     const user = await channelService.starting('temporal_channel').changeMentionSettings(owner, mentions)
     await channelService.leave('temporal_channel')
-  }
+  },
+
   async modifySettings ({ commit }, { owner, status }: { owner: number, status: string }) {
     const user = await channelService.modifySettings(owner, status)
   }
