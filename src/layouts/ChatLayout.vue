@@ -79,7 +79,7 @@
           <!-- DISPLAY USERS -->
           <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" />
         </q-list>
-        <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="changeStatus = true" />
+        <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="alertStatus = true" />
       </q-drawer>
 
       <q-page-container class="bg-grey-2">
@@ -110,7 +110,7 @@
           </q-dialog>
 
       <!-- STATUS DIALOG -->
-      <q-dialog v-model="changeStatus" position="bottom">
+      <q-dialog v-model="alertStatus" position="bottom">
         <q-card>
           <q-card-section>
             <div class="text-h6">Alert</div>
@@ -118,8 +118,10 @@
 
           <q-card-section class="q-pt-none list-radio-btn">
             <!-- RADIO BUTTONS -->
-            <q-radio v-model="mentions" val="mentions" label="Only mention notifications"
-              @click="mentionUserSettings(true)" v-close-popup />
+            <q-radio v-model="mentions" val="enabled" label="Mention enabled"
+              @click="changeMentionsSettings('enabled')" />
+            <q-radio v-model="mentions" val="disabled" label="Mentions disabled"
+              @click="changeMentionsSettings('disabled')" />
           </q-card-section>
 
           <q-card-section class="q-pt-none list-radio-btn">
@@ -129,7 +131,6 @@
             <q-radio v-model="status" val="offline" label="Offline" @click="changeUserStatus('offline')"
               v-close-popup />
           </q-card-section>
-
         </q-card>
       </q-dialog>
 
@@ -176,14 +177,14 @@ export default defineComponent({
 
   data () {
     return {
-      changeStatus: false,
+      alertStatus: false,
       status: 'online',
       message: '',
       loading: false,
       isPrivate: false,
       createChannelDialog: false,
       channelName: '',
-      mentions: ref(true)
+      mentions: 'enabled'
     }
   },
   computed: {
@@ -229,16 +230,11 @@ export default defineComponent({
       })
     },
 
-    async mentionUserSettings (mentions: boolean) {
-      console.log('hallo')
+    async changeMentionsSettings (mentions: string) {
       const currentUser = this.$store.state.auth.user
-      if (currentUser != null) {
-        const data = {
-          currentUser,
-          mentions
-        }
-        // await this.$store.dispatch('channels/mentionSettings', data)
-      }
+      const owner = currentUser?.id
+
+      this.changeMentionSettings({ owner, mentions })
     },
 
     async saveNewChannel () {
@@ -322,8 +318,8 @@ export default defineComponent({
     ...mapActions('channels', ['create']),
     ...mapActions('channels', ['leave']),
     ...mapActions('channels', ['invite']),
-    ...mapActions('channels', ['modifySettings'])
-
+    ...mapActions('channels', ['changeStatus']),
+    ...mapActions('channels', ['changeMentionSettings'])
   }
 })
 </script>

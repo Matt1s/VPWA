@@ -25,7 +25,7 @@ export default defineComponent({
     notification: {
       handler () {
         if (!this.$q.appVisible) {
-          if ((this.user[0].onlyMentions && this.notification.message.includes('@' + this.user[0].nickname)) || !this.user[0].onlyMentions) {
+          if (this.notification.message.includes('@' + this.user[0].nickname)) {
             Notification.requestPermission().then(perm => {
               const notification_message = new Notification(
                 'Channel:   ' +
@@ -37,6 +37,8 @@ export default defineComponent({
                   body: this.notification.message.substring(0, 20)
                 }
               )
+            }).catch(err => {
+              console.log(err)
             })
           }
         }
