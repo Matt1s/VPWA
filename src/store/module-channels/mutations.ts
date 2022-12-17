@@ -57,6 +57,9 @@ const mutation: MutationTree<ChannelsStateInterface> = {
     console.log('ADD_INVITATIONS: ', invitations)
     /* use default state */
   },
+  ADD_INVITATION_SINGLE (state, channel: string) {
+    state.invitations.push(channel)
+  },
   ACCEPTED_INVITATION (state, { channel, users }: { channel: string, users: Array<object> }) {
     state.users[channel] = users
     state.invitations = state.invitations.filter((c) => c !== channel)

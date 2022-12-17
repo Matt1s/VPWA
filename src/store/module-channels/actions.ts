@@ -1,7 +1,7 @@
 import { ActionTree } from 'vuex'
 import { StateInterface } from '../index'
 import { ChannelsStateInterface } from './state'
-import { channelService } from 'src/services'
+import { channelService, invitationService } from 'src/services'
 import { RawMessage } from 'src/contracts'
 
 const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
@@ -42,9 +42,6 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
 
       console.log('LEAVING CHANNELS: ', body.channel, body.userId, leaving)
       await channelService.in(body.channel)?.leaveChannel(body.channel, body.userId)
-      console.log('LEAVING CHANNELS: ', body.channel, body.userId, leaving)
-      await channelService.in(body.channel)?.leaveChannel(body.channel, body.userId)
-
       leaving.forEach((c) => {
         channelService.leave(c)
         commit('CLEAR_CHANNEL', c)
@@ -52,7 +49,6 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     }
   },
   async addMessage ({ commit }, { channel, message }: { channel: string, message: RawMessage }) {
-    console.log('add messaeeege:', channel, message)
     const newMessage = await channelService.in(channel)?.addMessage(message)
     commit('NEW_MESSAGE', { channel, message: newMessage })
   },
@@ -76,7 +72,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
 
   async invite ({ commit }, { channelName, username }: { channelName: string; username: string }) {
     console.log('invite:', channelName, username)
-    await channelService.in(channelName)?.inviteUser(channelName, username)
+    await invitationService.inviteUser(channelName, username)
   },
 
   async acceptInvitation ({ commit }, { channelName, userId }: { channelName: string; userId: number }) {
@@ -88,7 +84,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
 
   async rejectInvitation ({ commit }, { channelName, userId }: { channelName: string; userId: number }) {
     console.log('rejectInvitation:', channelName, userId)
-    await channelService.starting('temporal_channel').rejectInvitation(channelName, userId)
+    await invitationService.rejectInvitation(channelName, userId)
     await channelService.leave('temporal_channel')
     commit('REJECTED_INVITATION', channelName)
   },

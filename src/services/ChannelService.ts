@@ -1,5 +1,6 @@
 import { RawMessage, SerializedMessage } from 'src/contracts'
 import { BootParams, SocketManager } from './SocketManager'
+import InvitationService from './InvitationService'
 
 // creating instance of this class automatically connects to given socket.io namespace
 // subscribe is called with boot params, so you can use it to dispatch actions for socket events
@@ -51,15 +52,6 @@ class ChannelSocketManager extends SocketManager {
     return this.emitAsync('loadMessages')
   }
 
-  public inviteUser (channel: string, username: string): Promise<SerializedMessage> {
-    console.log('ChannelService.ts inviteUser:', channel, username)
-    const body = {
-      channel,
-      username
-    }
-    return this.emitAsync('inviteUser', body)
-  }
-
   public loadUsersInChannel (): Promise<SerializedMessage[]> {
     console.log('ChannelService.ts loadChannelUsers')
     return this.emitAsync('loadUsersInChannel')
@@ -83,15 +75,6 @@ class ChannelSocketManager extends SocketManager {
       userId
     }
     return this.emitAsync('acceptInvitation', body)
-  }
-
-  public rejectInvitation (channel: string, userId: number): Promise<SerializedMessage> {
-    console.log('ChannelService.ts rejectInvitation:', channel, userId)
-    const body = {
-      channel,
-      userId
-    }
-    return this.emitAsync('rejectInvitation', body)
   }
 
   public loadMoreMessages (channel: string, message: RawMessage): Promise<SerializedMessage[]> {
@@ -166,7 +149,8 @@ class ChannelService {
       throw new Error(`User is not joined in channel "${channel}"`)
     } else {
       console.log('ChannelService.ts inviteUser:', channel, username)
-      return channelSocket.inviteUser(channel, username)
+
+      return InvitationService.inviteUser(channel, username)
     }
   }
 
