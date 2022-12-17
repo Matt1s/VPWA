@@ -1,19 +1,33 @@
 import { User } from 'src/contracts'
 import { authManager } from '.'
-import { SocketManager } from './SocketManager'
+import { BootParams, SocketManager } from './SocketManager'
+
+const localStore = null as any
 
 class ActivitySocketManager extends SocketManager {
-  public subscribe (): void {
+  public subscribe ({ store }: BootParams): void {
+    // check for status in local storage
+    if (store.state.auth.user) {
+      const status = localStorage.getItem('status')
+      if (!status) {
+        localStorage.setItem('status', 'online')
+        this.modifySettings(store.state.auth.user, 'online')
+      }
+    }
+
     this.socket.on('user:list', (onlineUsers: User[]) => {
       console.log('Online users list', onlineUsers)
+      localStore.commit('channels/SET_ONLINE_USERS', onlineUsers)
     })
 
     this.socket.on('user:online', (user: User) => {
       console.log('User is online', user)
+      localStore.commit('channels/ADD_ONLINE_USER', user)
     })
 
     this.socket.on('user:offline', (user: User) => {
       console.log('User is offline', user)
+      localStore.commit('channels/REMOVE_ONLINE_USER', user)
     })
 
     authManager.onChange((token) => {
@@ -23,6 +37,12 @@ class ActivitySocketManager extends SocketManager {
         this.socket.disconnect()
       }
     })
+  }
+
+  modifySettings (user: User, status: string) {
+    console.log(user, status)
+    // change status of user
+    this.socket.emit('user:modify', { user, status })
   }
 }
 

@@ -104,14 +104,6 @@ class ChannelSocketManager extends SocketManager {
 }
 
 class ChannelService {
-  modifySettings (owner: number, status: string) {
-    console.log('ChannelService.ts modifySettings:', owner, status)
-    const channel = this.channels.get('general')
-    if (channel) {
-      channel.changeStatus(owner, status)
-    }
-  }
-
   private channels: Map<string, ChannelSocketManager> = new Map()
 
   public join (name: string): ChannelSocketManager {

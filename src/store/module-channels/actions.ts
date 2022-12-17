@@ -1,8 +1,8 @@
 import { ActionTree } from 'vuex'
 import { StateInterface } from '../index'
 import { ChannelsStateInterface } from './state'
-import { channelService, invitationService } from 'src/services'
-import { RawMessage } from 'src/contracts'
+import { activityService, channelService, invitationService } from 'src/services'
+import { RawMessage, User } from 'src/contracts'
 
 const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   async join ({ commit }, channel: string) {
@@ -10,6 +10,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
       commit('LOADING_START')
       const messages = await channelService.join(channel).loadMessages()
       const users = await channelService.in(channel)?.loadUsersInChannel()
+      console.log('USERS: ', users)
       console.log('joining channel', channel)
       commit('LOADING_SUCCESS', { channel, messages, users })
     } catch (err) {
@@ -99,8 +100,9 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     await channelService.leave('temporal_channel')
   },
 
-  async modifySettings ({ commit }, { owner, status }: { owner: number, status: string }) {
-    const user = await channelService.modifySettings(owner, status)
+  async modifySettings ({ commit }, { user, status }: { user: User, status: string }) {
+    await activityService.modifySettings(user, status)
+    commit('CHANGE_STATUS', { user, status })
   }
 
 }

@@ -2,7 +2,7 @@
   <q-item v-if="visible" clickable class="room-user">
     <q-item-label>{{ name }}</q-item-label>
     <!-- STATUS -->
-    <div class="status" :class=status @v-model="status">{{ status }}</div>
+    <div class="status" :class=status>{{ status }}</div>
     <q-menu touch-position context-menu anchor="top end" self="top start">
       <q-item clickable v-close-popup>
         <q-item-section class="warning" @click="removeUser">Kick user</q-item-section>
@@ -44,7 +44,7 @@ export default defineComponent({
 })
 </script>
 
-<style scoped>
+<style>
 .room-user {
   width: 100%;
   display: flex;
@@ -56,7 +56,7 @@ export default defineComponent({
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  margin-left: auto
+  margin-left: auto;
 }
 
 .online {

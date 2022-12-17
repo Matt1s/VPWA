@@ -77,7 +77,7 @@
             Users
           </q-item-label>
           <!-- DISPLAY USERS -->
-          <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" />
+          <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" :status="user.status" />
         </q-list>
         <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="alertStatus = true" />
       </q-drawer>
@@ -222,12 +222,10 @@ export default defineComponent({
   },
   methods: {
     async changeUserStatus (status: string) {
-      const currentUser = this.$store.state.auth.user
-      const owner = currentUser?.id
-      await this.modifySettings({
-        owner,
-        status
-      })
+      const user = await this.$store.state.auth.user
+      console.log('changing status to:', status, user)
+
+      await this.modifySettings({ user, status })
     },
 
     async changeMentionsSettings (mentions: string) {

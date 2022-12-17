@@ -1,4 +1,4 @@
-import { SerializedMessage } from 'src/contracts'
+import { SerializedMessage, User } from 'src/contracts'
 import { MutationTree } from 'vuex'
 import { ChannelsStateInterface } from './state'
 
@@ -72,6 +72,31 @@ const mutation: MutationTree<ChannelsStateInterface> = {
     state.notification.userName = userName
     state.notification.message = message
     state.notification.channel = channel
+  },
+
+  SET_ONLINE_USERS (state, { channel, users }: { channel: string, users: Array<User> }) {
+    console.log('SET_ONLINE_USERS: ', users)
+    state.users[channel] = users
+  },
+
+  ADD_ONLINE_USER (state, { channel, user }: { channel: string, user: User }) {
+    console.log('ADD_ONLINE_USER: ', user)
+    state.users[channel].push(user)
+  },
+
+  REMOVE_ONLINE_USER (state, { channel, user }: { channel: string, user: User }) {
+    console.log('REMOVE_ONLINE_USER: ', user)
+    state.users[channel] = state.users[channel].filter((u: User) => u.id !== user.id)
+  },
+
+  CHANGE_STATUS (state, { user, status }: { user: User, status: string }) {
+    // change status of user in all channels
+    for (const channel in state.users) {
+      const index = state.users[channel].findIndex((u: User) => u.id === user.id)
+      if (index !== -1) {
+        state.users[channel][index].status = status
+      }
+    }
   }
 
 }

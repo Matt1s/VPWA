@@ -10,9 +10,12 @@ class ActivitySocketManager extends SocketManager {
     this.socket.on('user:list', (onlineUsers: User[]) => {
       console.log('Online users list', onlineUsers)
     })
-    this.socket.on('invitation:new', (channel: string) => {
-      console.log('Invitation received', channel)
-      localStore.commit('channels/ADD_INVITATION_SINGLE', channel)
+    this.socket.on('invitation:new', (channel: string, username: string) => {
+      console.log('Invitation received', channel, username)
+      // username is the one who is currently logged in
+      if (username === store.state.auth.user?.nickname) {
+        localStore.commit('channels/ADD_INVITATION_SINGLE', channel)
+      }
     })
     authManager.onChange((token) => {
       if (token) {
