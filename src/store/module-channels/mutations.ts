@@ -35,6 +35,11 @@ const mutation: MutationTree<ChannelsStateInterface> = {
     }
     state.messages[channel].push(message)
   },
+  NEW_PARTIAL_MESSAGE (state, { channel, message, user }: { channel: string, message: SerializedMessage, user : string }) {
+    state.partialMessages[channel] = state.partialMessages[channel] || []
+    state.partialMessages[channel].push(message)
+  },
+
   LOAD_MORE_MESSAGES (state, { channel, messages }: { channel: string, messages: SerializedMessage[] }) {
     state.loading = false
 

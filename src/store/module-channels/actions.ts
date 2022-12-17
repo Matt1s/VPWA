@@ -103,6 +103,11 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
   async modifySettings ({ commit }, { user, status }: { user: User, status: string }) {
     await activityService.modifySettings(user, status)
     commit('CHANGE_STATUS', { user, status })
+  },
+
+  async partialMessage ({ commit }, { channel, message, user }: { channel: string, message: RawMessage, user: User }) {
+    await channelService.in(channel)?.sendPartialMessage(channel, message, user)
+    commit('NEW_PARTIAL_MESSAGE', { channel, message, user })
   }
 
 }

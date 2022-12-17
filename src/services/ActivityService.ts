@@ -17,17 +17,23 @@ class ActivitySocketManager extends SocketManager {
 
     this.socket.on('user:list', (onlineUsers: User[]) => {
       console.log('Online users list', onlineUsers)
-      localStore.commit('channels/SET_ONLINE_USERS', onlineUsers)
+      if (localStore) {
+        localStore.commit('channels/SET_ONLINE_USERS', onlineUsers)
+      }
     })
 
     this.socket.on('user:online', (user: User) => {
       console.log('User is online', user)
-      localStore.commit('channels/ADD_ONLINE_USER', user)
+      if (localStore) {
+        localStore.commit('channels/ADD_ONLINE_USER', user)
+      }
     })
 
     this.socket.on('user:offline', (user: User) => {
       console.log('User is offline', user)
-      localStore.commit('channels/REMOVE_ONLINE_USER', user)
+      if (localStore) {
+        localStore.commit('channels/REMOVE_ONLINE_USER', user)
+      }
     })
 
     authManager.onChange((token) => {

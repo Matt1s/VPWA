@@ -135,8 +135,9 @@
       </q-dialog>
 
       <q-footer>
+        <div class="partial-messages">{{ partialMessages }} </div>
         <q-toolbar class="text-black row">
-          <q-input v-model="message" :disable="loading" @keydown.enter.prevent="send" rounded outlined dense
+          <q-input id="input-field-chat" v-model="message" :disable="loading" @keydown.enter.prevent="send" rounded outlined dense
             class="WAL__field col-grow q-mr-sm" bg-color="white" placeholder="Type a message" />
           <q-btn :disable="loading" @click="send" round flat icon="send" />
         </q-toolbar>
@@ -158,6 +159,10 @@ export default defineComponent({
     RoomUser,
     ChannelLink,
     InvitationLink
+  },
+
+  mounted () {
+    this.sendPartialMessage()
   },
 
   setup () {
@@ -190,7 +195,8 @@ export default defineComponent({
   computed: {
     ...mapGetters('channels', {
       channels: 'joinedChannels',
-      lastMessageOf: 'lastMessageOf'
+      lastMessageOf: 'lastMessageOf',
+      partialMessages: 'partialMessages'
     }),
     activeChannel () {
       return this.$store.state.channels.active
@@ -308,6 +314,16 @@ export default defineComponent({
       this.message = ''
       this.loading = false
     },
+
+    // create #input-field-chat listener
+    async sendPartialMessage () {
+      if (this.message.length > 0) {
+        console.log('sending partial message')
+        await this.partialMessage({ channel: this.activeChannel, message: this.message, user: this.currentUser })
+      }
+      setTimeout(this.sendPartialMessage, 1000)
+    },
+
     ...mapMutations('channels', {
       setActiveChannel: 'SET_ACTIVE'
     }),
@@ -318,7 +334,8 @@ export default defineComponent({
     ...mapActions('channels', ['invite']),
     ...mapActions('channels', ['changeStatus']),
     ...mapActions('channels', ['changeMentionSettings']),
-    ...mapActions('channels', ['modifySettings'])
+    ...mapActions('channels', ['modifySettings']),
+    ...mapActions('channels', ['partialMessage'])
   }
 })
 </script>
@@ -361,6 +378,9 @@ export default defineComponent({
 </style>
 
 <style lang="scss">
+.partial-messages{
+  background-color: blue;
+}
 .drawer-scroll-area {
   height: calc(100% - 150px) !important;
   margin-top: 100px;

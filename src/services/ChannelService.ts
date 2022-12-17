@@ -1,4 +1,4 @@
-import { RawMessage, SerializedMessage } from 'src/contracts'
+import { RawMessage, SerializedMessage, User } from 'src/contracts'
 import { BootParams, SocketManager } from './SocketManager'
 import InvitationService from './InvitationService'
 
@@ -23,6 +23,14 @@ class ChannelSocketManager extends SocketManager {
       })
       console.log('ChannelSocketManager new message', message)
     })
+
+    this.socket.on('message:partial', (content: any) => {
+      const message = content.message
+      const user = content.user
+      const channel = content.channel
+      store.commit('channels/NEW_PARTIAL_MESSAGE', { channel, message, user })
+      console.log('ChannelSocketManager new partial message', message)
+    })
   }
 
   public addMessage (message: RawMessage): Promise<SerializedMessage> {
@@ -46,6 +54,11 @@ class ChannelSocketManager extends SocketManager {
       userId
     }
     return this.emitAsync('leave', body)
+  }
+
+  public sendPartialMessage (channel: string, message: RawMessage, user: User): Promise<SerializedMessage> {
+    console.log('partial message:', message)
+    return this.emitAsync('sendPartialMessage', { message, channel, user })
   }
 
   public loadMessages (): Promise<SerializedMessage[]> {

@@ -22,6 +22,9 @@ const getters: GetterTree<ChannelsStateInterface, StateInterface> = {
   },
   getState (context) {
     return context
+  },
+  partialMessages (context) {
+    return context.partialMessages
   }
 }
 
