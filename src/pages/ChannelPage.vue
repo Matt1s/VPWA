@@ -21,11 +21,10 @@ export default defineComponent({
   },
 
   watch: {
-    // notification watch handler on change
     notification: {
       handler () {
         if (!this.$q.appVisible) {
-          if (this.notification.message.includes('@' + this.user[0].nickname)) {
+          if (this.notification.message.includes('@' + this.userGlobal.nickname)) {
             Notification.requestPermission().then(perm => {
               const notification_message = new Notification(
                 'Channel:   ' +
@@ -54,6 +53,9 @@ export default defineComponent({
   computed: {
     ...mapGetters('auth', {
       user: 'getUser'
+    }),
+    ...mapGetters('auth', {
+      userGlobal: 'getUserAccount'
     }),
 
     messages (): SerializedMessage[] {

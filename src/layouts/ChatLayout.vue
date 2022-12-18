@@ -68,7 +68,8 @@
           <!-- DISPLAY USERS -->
           <RoomUser v-for="user in channelUsers" :key="user" :name="user.name" :status="user.status" />
         </q-list>
-        <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status" @click="alertStatus = true" />
+        <q-btn class="q-mt-md btn-change-status" color="primary" label="Change status"
+          @click="alertStatus = true, userStatus(), userMentions()" />
       </q-drawer>
 
       <q-page-container class="bg-grey-2">
@@ -114,17 +115,18 @@
           </q-card-section>
 
           <q-card-section class="q-pt-none list-radio-btn">
-            <!-- RADIO BUTTONS -->
-            <q-radio v-model="status" val="online" label="Online" @click="changeUserStatus('online')" v-close-popup />
-            <q-radio v-model="status" val="dnd" label="Do not disturb" @click="changeUserStatus('dnd')" v-close-popup />
-            <q-radio v-model="status" val="offline" label="Offline" @click="changeUserStatus('offline')"
-              v-close-popup />
+            <q-card-section class="q-pt-none list-radio-btn">
+              <!-- RADIO BUTTONS -->
+              <q-radio v-model="status" val="online" label="Online" @click="changeUserStatus('online')" />
+              <q-radio v-model="status" val="dnd" label="Do not disturb" @click="changeUserStatus('dnd')" />
+              <q-radio v-model="status" val="offline" label="Offline" @click="changeUserStatus('offline')" />
+            </q-card-section>
           </q-card-section>
         </q-card>
       </q-dialog>
 
       <q-footer>
-        <div class="partial-messages">{{ partialMessages }} </div>
+
         <q-toolbar class="text-black row">
           <q-input id="input-field-chat" v-model="message" :disable="loading" @keydown.enter.prevent="send" rounded
             outlined dense class="WAL__field col-grow q-mr-sm" bg-color="white" placeholder="Type a message" />
@@ -172,16 +174,19 @@ export default defineComponent({
   data () {
     return {
       alertStatus: false,
-      status: 'online',
       message: '',
       loading: false,
       isPrivate: false,
       createChannelDialog: false,
       channelName: '',
-      mentions: 'enabled'
+      status: '',
+      mentions: ''
     }
   },
   computed: {
+    ...mapGetters('auth', {
+      userGlobal: 'getUserAccount'
+    }),
     ...mapGetters('channels', {
       channels: 'joinedChannels',
       lastMessageOf: 'lastMessageOf',
@@ -218,15 +223,28 @@ export default defineComponent({
   methods: {
     async changeUserStatus (status: string) {
       const user = await this.$store.state.auth.user
-      console.log('changing status to:', status, user)
-
       await this.changeStatus({ user, status })
+      this.$store.commit('channels/CHANGE_STATUS', { user, status })
     },
 
     async changeMentionsSettings (mentions: string) {
       const user = await this.$store.state.auth.user
-      console.log('changing mentions settings to:', mentions, user);
       this.changeMentionSettings({ user, mentions })
+      this.$store.commit('channels/CHANGE_MENTION_SETTINGS', { user, mentions })
+    },
+
+    async userStatus () {
+      const status = this.userGlobal.status
+      const ws_status = await this.$store.state.auth.user?.status
+      if (status == null) return
+      this.status = ws_status === undefined ? status : ws_status
+    },
+
+    async userMentions () {
+      const mentions = this.userGlobal.mentions
+      const ws_mentions = await this.$store.state.auth.user?.mentions
+      this.mentions = ws_mentions === undefined ? mentions : ws_mentions
+      console.log('userMentions', ws_mentions)
     },
 
     async saveNewChannel () {
@@ -322,7 +340,6 @@ export default defineComponent({
     ...mapActions('channels', ['invite']),
     ...mapActions('channels', ['changeStatus']),
     ...mapActions('channels', ['changeMentionSettings']),
-    ...mapActions('channels', ['modifySettings']),
     ...mapActions('channels', ['partialMessage'])
   }
 })

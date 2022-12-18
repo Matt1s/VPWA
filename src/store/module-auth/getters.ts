@@ -5,6 +5,10 @@ import { AuthStateInterface } from './state'
 const getters: GetterTree<AuthStateInterface, StateInterface> = {
   isAuthenticated (context) {
     return context.user !== null
+  },
+
+  getUserAccount (context) {
+    return context.user
   }
 }
 

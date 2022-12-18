@@ -24,5 +24,5 @@ export interface User {
   createdAt: string,
   updatedAt: string
   status: string,
-  mentions: boolean
+  mentions: string
 }

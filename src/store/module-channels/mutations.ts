@@ -97,15 +97,24 @@ const mutation: MutationTree<ChannelsStateInterface> = {
   CHANGE_STATUS (state, { user, status }: { user: User, status: string }) {
     // change status of user in all channels
     for (const channel in state.users) {
+      if (state.users[channel] === undefined) continue
+
       const index = state.users[channel].findIndex((u: User) => u.id === user.id)
       if (index !== -1) {
         state.users[channel][index].status = status
       }
     }
-  }
+  },
 
   CHANGE_MENTION_SETTINGS (state, { user, mentions }: { user: User, mentions: string }) {
-    state.mentions = mentions
+    for (const channel in state.users) {
+      if (state.users[channel] === undefined) continue
+
+      const index = state.users[channel].findIndex((u: User) => u.id === user.id)
+      if (index !== -1) {
+        state.users[channel][index].mentions = mentions
+      }
+    }
   }
 
 }

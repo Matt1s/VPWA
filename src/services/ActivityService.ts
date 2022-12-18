@@ -6,17 +6,7 @@ let localStore = null as any
 
 class ActivitySocketManager extends SocketManager {
   public subscribe ({ store }: BootParams): void {
-
-    localStore = store;
-
-    // check for status in local storage
-    if (store.state.auth.user) {
-      const status = localStorage.getItem('status')
-      if (!status) {
-        localStorage.setItem('status', 'online')
-        this.changeStatus(store.state.auth.user, 'online')
-      }
-    }
+    localStore = store
 
     this.socket.on('user:list', (onlineUsers: User[]) => {
       console.log('Online users list', onlineUsers)
@@ -36,6 +26,21 @@ class ActivitySocketManager extends SocketManager {
       console.log('User is offline', user)
       if (localStore) {
         localStore.commit('channels/REMOVE_ONLINE_USER', user)
+        this.changeStatus(user, 'offline')
+      }
+    })
+
+    this.socket.on('status', (user: User, status: string) => {
+      console.log('User status changed', user, status)
+      if (localStore) {
+        localStore.commit('channels/CHANGE_STATUS', { user, status })
+      }
+    })
+
+    this.socket.on('mentions', (user: User, mentions: string) => {
+      console.log('User mentions changed', user, mentions)
+      if (localStore) {
+        localStore.commit('channels/CHANGE_MODIFY_SETTINGS', { user, mentions })
       }
     })
 
@@ -49,11 +54,11 @@ class ActivitySocketManager extends SocketManager {
   }
 
   changeStatus (user: User, status: string) {
-    return this.emitAsync('user:status', user, status)
+    return this.emitAsync('status', user, status)
   }
 
   changeMentionSettings (user: User, mentions: string) {
-    return this.emitAsync('user:mentions', user, mentions)
+    return this.emitAsync('mentions', user, mentions)
   }
 }
 
