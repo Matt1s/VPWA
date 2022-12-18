@@ -224,13 +224,13 @@ export default defineComponent({
     async changeUserStatus (status: string) {
       const user = await this.$store.state.auth.user
       await this.changeStatus({ user, status })
-      this.$store.commit('channels/CHANGE_STATUS', { user, status })
+      if (user !== null) user.status = status
     },
 
     async changeMentionsSettings (mentions: string) {
       const user = await this.$store.state.auth.user
       this.changeMentionSettings({ user, mentions })
-      this.$store.commit('channels/CHANGE_MENTION_SETTINGS', { user, mentions })
+      if (user !== null) user.mentions = mentions
     },
 
     async userStatus () {

@@ -33,7 +33,7 @@ export default defineComponent({
                 'User:      ' +
                 this.notification.userName,
                 {
-                  body: this.notification.message.substring(0, 20)
+                  body: this.notification.message.substring(0, 25)
                 }
               )
             }).catch(err => {
