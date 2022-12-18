@@ -105,15 +105,6 @@ class ChannelSocketManager extends SocketManager {
     /* send request */
     return this.emitAsync('loadMoreMessages', body)
   }
-
-  public changeStatus (owner: number, status: string) {
-    console.log(owner)
-    return this.emitAsync('changeStatus', owner, status)
-  }
-
-  public changeMentionSettings (owner: number, mentions: string) {
-    return this.emitAsync('changeMentionSettings', owner, mentions)
-  }
 }
 
 class ChannelService {
@@ -180,7 +171,7 @@ class ChannelService {
     return Array.from(this.channels.keys())
   }
 
-  public addInvitations (channels : string[]): void {
+  public addInvitations (channels: string[]): void {
     // localStore._mutations.channels.ADD_INVITATIONS(channels)
     localStore.commit('channels/ADD_INVITATIONS', channels)
   }

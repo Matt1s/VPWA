@@ -2,16 +2,19 @@ import { User } from 'src/contracts'
 import { authManager } from '.'
 import { BootParams, SocketManager } from './SocketManager'
 
-const localStore = null as any
+let localStore = null as any
 
 class ActivitySocketManager extends SocketManager {
   public subscribe ({ store }: BootParams): void {
+
+    localStore = store;
+
     // check for status in local storage
     if (store.state.auth.user) {
       const status = localStorage.getItem('status')
       if (!status) {
         localStorage.setItem('status', 'online')
-        this.modifySettings(store.state.auth.user, 'online')
+        this.changeStatus(store.state.auth.user, 'online')
       }
     }
 
@@ -45,10 +48,12 @@ class ActivitySocketManager extends SocketManager {
     })
   }
 
-  modifySettings (user: User, status: string) {
-    console.log(user, status)
-    // change status of user
-    this.socket.emit('user:modify', { user, status })
+  changeStatus (user: User, status: string) {
+    return this.emitAsync('user:status', user, status)
+  }
+
+  changeMentionSettings (user: User, mentions: string) {
+    return this.emitAsync('user:mentions', user, mentions)
   }
 }
 

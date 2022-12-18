@@ -35,7 +35,7 @@ const mutation: MutationTree<ChannelsStateInterface> = {
     }
     state.messages[channel].push(message)
   },
-  NEW_PARTIAL_MESSAGE (state, { channel, message, user }: { channel: string, message: SerializedMessage, user : string }) {
+  NEW_PARTIAL_MESSAGE (state, { channel, message, user }: { channel: string, message: SerializedMessage, user: string }) {
     state.partialMessages[channel] = state.partialMessages[channel] || []
     state.partialMessages[channel].push(message)
   },
@@ -102,6 +102,10 @@ const mutation: MutationTree<ChannelsStateInterface> = {
         state.users[channel][index].status = status
       }
     }
+  }
+
+  CHANGE_MENTION_SETTINGS (state, { user, mentions }: { user: User, mentions: string }) {
+    state.mentions = mentions
   }
 
 }

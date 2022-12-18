@@ -8,8 +8,9 @@ export interface ChannelsStateInterface {
   invitations: string[],
   channels: string[],
   partialMessages: { [channel: string]: SerializedMessage[] },
-  active: string | null
-  notification: { userName: string; message: string; channel: string };
+  status: string | null,
+  notification: { userName: string; message: string; channel: string },
+  mentions: string | null
 }
 
 function state (): ChannelsStateInterface {
@@ -21,8 +22,9 @@ function state (): ChannelsStateInterface {
     invitations: [],
     channels: [],
     partialMessages: {},
-    active: null,
-    notification: { userName: '', message: '', channel: '' }
+    status: null,
+    notification: { userName: '', message: '', channel: '' },
+    mentions: null
   }
 }
 

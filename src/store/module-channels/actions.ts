@@ -37,7 +37,7 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     commit('ADD_INVITATION', invitations)
   },
 
-  async leave ({ getters, commit }, body: {channel: string, userId: number}) {
+  async leave ({ getters, commit }, body: { channel: string, userId: number }) {
     if (body !== null) {
       const leaving: string[] = body.channel !== null ? [body.channel] : getters.joinedChannels
 
@@ -89,19 +89,14 @@ const actions: ActionTree<ChannelsStateInterface, StateInterface> = {
     await channelService.leave('temporal_channel')
     commit('REJECTED_INVITATION', channelName)
   },
-  async changeStatus ({ commit }, { owner, status }: { owner: number, status: string }) {
-    console.info('owner: ', owner)
-    const user = await channelService.starting('temporal_channel').changeStatus(owner, status)
-    await channelService.leave('temporal_channel')
+
+  async changeMentionSettings ({ commit }, { user, mentions }: { user: User, mentions: string }) {
+    await activityService.changeMentionSettings(user, mentions)
+    commit('CHANGE_MENTION_SETTINGS', { user, mentions })
   },
 
-  async changeMentionSettings ({ commit }, { owner, mentions }: { owner: number, mentions: string }) {
-    const user = await channelService.starting('temporal_channel').changeMentionSettings(owner, mentions)
-    await channelService.leave('temporal_channel')
-  },
-
-  async modifySettings ({ commit }, { user, status }: { user: User, status: string }) {
-    await activityService.modifySettings(user, status)
+  async changeStatus ({ commit }, { user, status }: { user: User, status: string }) {
+    await activityService.changeStatus(user, status)
     commit('CHANGE_STATUS', { user, status })
   },
 

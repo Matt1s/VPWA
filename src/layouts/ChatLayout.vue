@@ -13,42 +13,31 @@
         </q-toolbar>
       </q-header>
 
-        <!-- LEFT DRAWER -->
-        <q-drawer v-model="leftDrawerOpen" show-if-above :width="300" :breakpoint="800">
-          <q-btn round flat icon="more_vert">
-            <q-menu auto-close :offset="[110, 8]">
-              <q-list style="min-width: 150px">
-                <q-item clickable @click="logout">
-                  <q-item-section>Logout</q-item-section>
-                </q-item>
-              </q-list>
-            </q-menu>
-          </q-btn>
-          <q-scroll-area class="drawer-scroll-area">
+      <!-- LEFT DRAWER -->
+      <q-drawer v-model="leftDrawerOpen" show-if-above :width="300" :breakpoint="800">
+        <q-btn round flat icon="more_vert">
+          <q-menu auto-close :offset="[110, 8]">
+            <q-list style="min-width: 150px">
+              <q-item clickable @click="logout">
+                <q-item-section>Logout</q-item-section>
+              </q-item>
+            </q-list>
+          </q-menu>
+        </q-btn>
+        <q-scroll-area class="drawer-scroll-area">
+          <q-list>
+            <q-item-label header class="flex justify-between align-center">
+              <p class="q-ma-none text-black flex justify-center items-center">Rooms</p>
+              <!-- CREATE ICON -->
+              <q-btn style="background-color: black" dense flat icon="add"
+                @click="createChannelDialog = !createChannelDialog" />
+            </q-item-label>
             <q-list>
-              <q-item-label header class="flex justify-between align-center">
-                <p class="q-ma-none text-black flex justify-center items-center">Rooms</p>
-                <!-- CREATE ICON -->
-                <q-btn style="background-color: black" dense flat icon="add"
-                  @click="createChannelDialog = !createChannelDialog" />
-              </q-item-label>
-              <q-list>
-                <q-item class="no-padding"
-                    v-for="(channel, index) in invitations"
-                    :key="index">
-                   <InvitationLink :title="channel" />
-                </q-item>
-                <q-item
-                    v-for="(channel, index) in channels"
-                    :key="index"
-                    clickable
-                    @click="setActiveChannel(channel)"
-                  >
-                  <ChannelLink
-                  v-bind="channel"
-                 :title="channel"
-                  clickable
-                  v-ripple
+              <q-item class="no-padding" v-for="(channel, index) in invitations" :key="index">
+                <InvitationLink :title="channel" />
+              </q-item>
+              <q-item v-for="(channel, index) in channels" :key="index" clickable @click="setActiveChannel(channel)">
+                <ChannelLink v-bind="channel" :title="channel" clickable v-ripple
                   :lastMessageOf=lastMessageOf(channel)?.content />
               </q-item>
             </q-list>
@@ -97,17 +86,17 @@
             <q-input v-model="channelName" label="Channel name" />
           </q-card-section>
 
-              <!-- public or private switch -->
-              <q-card-section class="q-pt-none">
-                <q-toggle v-model="isPrivate" label="Private" />
-              </q-card-section>
+          <!-- public or private switch -->
+          <q-card-section class="q-pt-none">
+            <q-toggle v-model="isPrivate" label="Private" />
+          </q-card-section>
 
-              <q-card-actions align="center">
-                <q-btn label="Cancel" color="primary" v-close-popup />
-                <q-btn label="Confirm" color="primary" @click="saveNewChannel" v-close-popup />
-              </q-card-actions>
-            </q-card>
-          </q-dialog>
+          <q-card-actions align="center">
+            <q-btn label="Cancel" color="primary" v-close-popup />
+            <q-btn label="Confirm" color="primary" @click="saveNewChannel" v-close-popup />
+          </q-card-actions>
+        </q-card>
+      </q-dialog>
 
       <!-- STATUS DIALOG -->
       <q-dialog v-model="alertStatus" position="bottom">
@@ -137,8 +126,8 @@
       <q-footer>
         <div class="partial-messages">{{ partialMessages }} </div>
         <q-toolbar class="text-black row">
-          <q-input id="input-field-chat" v-model="message" :disable="loading" @keydown.enter.prevent="send" rounded outlined dense
-            class="WAL__field col-grow q-mr-sm" bg-color="white" placeholder="Type a message" />
+          <q-input id="input-field-chat" v-model="message" :disable="loading" @keydown.enter.prevent="send" rounded
+            outlined dense class="WAL__field col-grow q-mr-sm" bg-color="white" placeholder="Type a message" />
           <q-btn :disable="loading" @click="send" round flat icon="send" />
         </q-toolbar>
       </q-footer>
@@ -231,14 +220,13 @@ export default defineComponent({
       const user = await this.$store.state.auth.user
       console.log('changing status to:', status, user)
 
-      await this.modifySettings({ user, status })
+      await this.changeStatus({ user, status })
     },
 
     async changeMentionsSettings (mentions: string) {
-      const currentUser = this.$store.state.auth.user
-      const owner = currentUser?.id
-
-      this.changeMentionSettings({ owner, mentions })
+      const user = await this.$store.state.auth.user
+      console.log('changing mentions settings to:', mentions, user);
+      this.changeMentionSettings({ user, mentions })
     },
 
     async saveNewChannel () {
@@ -378,9 +366,10 @@ export default defineComponent({
 </style>
 
 <style lang="scss">
-.partial-messages{
+.partial-messages {
   background-color: blue;
 }
+
 .drawer-scroll-area {
   height: calc(100% - 150px) !important;
   margin-top: 100px;
@@ -399,9 +388,11 @@ export default defineComponent({
 .logout-text {
   margin: 0
 }
-.no-padding{
+
+.no-padding {
   padding: 0
 }
+
 .q-drawer--right {
   color: $text;
   background-color: transparent;
@@ -428,6 +419,7 @@ export default defineComponent({
     background-color: red !important;
   }
 }
+
 .btn-change-status {
   margin-top: auto;
   margin-bottom: 1rem;
